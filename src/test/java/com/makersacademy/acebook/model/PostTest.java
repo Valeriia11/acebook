@@ -4,12 +4,14 @@ import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.jupiter.api.*;
-import static org.hamcrest.CoreMatchers.containsString;
-import static org.hamcrest.MatcherAssert.assertThat;
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+
+import java.time.LocalDateTime;
 
 public class PostTest {
 
@@ -28,11 +30,42 @@ public class PostTest {
         driver.close();
     }
 
-    private Post post = new Post("hello");
 
-    @Test
+    private WebElement findPostInput() {
+        By[] candidates = new By[] {
+                By.name("content"),
+                By.id("content"),
+                By.cssSelector("textarea"),
+                By.cssSelector("input[name='content']")
+        };
+        for (By b : candidates) {
+            try {
+                WebElement el = driver.findElement(b);
+                if (el.isDisplayed()) return el;
+            } catch (NoSuchElementException ignored) {}
+        }
+        throw new RuntimeException("Post input not found");
+    }
+
+
+    private void clickFirst(By... candidates) {
+        for (By b : candidates) {
+            try {
+                WebElement el = driver.findElement(b);
+                if (el.isDisplayed() && el.isEnabled()) {
+                    el.click();
+                    return;
+                }
+            } catch (NoSuchElementException ignored) {}
+        }
+        throw new RuntimeException("No clickable button found for provided selectors");
+    }
+
+	@Test
     public void postHasContent() {
-        assertThat(post.getContent(), containsString("hello"));
+        User user = new User();
+        Post post = new Post("hello world", LocalDateTime.now(), user);
+        Assertions.assertTrue(post.getContent().contains("hello"));
     }
 
     @Test
@@ -66,5 +99,35 @@ public class PostTest {
         Assert.assertTrue(bodyText.contains("ACEBOOK"));
 
     }
+
+    @Test
+    public void testSubmitButtonCreatesPost() throws InterruptedException {
+        String email = faker.name().username() + "@email.com";
+        driver.get("http://localhost:8080/");
+        driver.findElement(By.linkText("Sign up")).click();
+        driver.findElement(By.name("email")).sendKeys(email);
+        driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
+        driver.findElement(By.name("action")).click();
+        Thread.sleep(800);
+
+        String uniqueContent = "selenium-post-" + System.currentTimeMillis();
+        WebElement postInput = findPostInput();
+        postInput.clear();
+        postInput.sendKeys(uniqueContent);
+
+        clickFirst(
+                By.id("submitPostButton"),
+                By.xpath("//button[text()='Post']"),
+                By.xpath("//button[text()='Submit']"),
+                By.cssSelector("input[type='submit']"),
+                By.cssSelector("button[type='submit']")
+        );
+
+        Thread.sleep(1000); // wait for post to appear
+        String bodyText = driver.findElement(By.tagName("body")).getText();
+        Assertions.assertTrue(bodyText.contains(uniqueContent), "Submitted post should appear on the page");
+    }
+
+
 
 }

@@ -1,45 +1,105 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5" >
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
 <head lang="en">
     <meta charset="UTF-8"/>
     <title>Acebook</title>
+    <!-- Your existing main.css for application-specific styles -->
     <link rel="stylesheet" href="/main.css" />
+    <!-- New layout.css for the structural layout -->
+    <link rel="stylesheet" href="/layout.css" />
     <!-- Navigational Bar Style Settings -->
 
     <!-- Backend configured background add Hex code then rebuild -->
-   <style th:if="${backgroundType}!='image'" th:inline="text">
-        body {
-    background-color: [[${backgroundColor} ?: '#b6e5ed']];
-  }
+    <style th:if="${backgroundType}!='image'" th:inline="text">
+<!--        body {-->
+<!--            background-color: [[${backgroundColor} ?: '#e0f2f7']]; /* Default ice blue background */-->
+<!--        }-->
     </style>
 </head>
 <body>
-
-<!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
+<!-- The navbar itself will now handle its own styling and positioning -->
 <ul class="navbar">
     <li><a href="#title">ACEBOOK by Ice Tiger</a></li>
     <li><a href="#home">Home</a></li>
     <li><a href="#my profile">My Profile</a></li>
-    <li><a href="#contact us">Contact Us</a></li>
+    <li><a href="/team">Meet the Team</a></li>
     <li><a href="#about">About</a></li>
-    <li style="float:right"><a href="#Signed in">Signed In</a></li>
+
+
+    <!-- This flex-spacer pushes the following items to the far right -->
+    <li class="flex-spacer"></li>
+
+    <!-- Signed In link -->
+    <li><a href="#Signed in">Signed In</a></li>
 </ul>
 
-<h1>Posts</h1>
-<p><a href="/team">Meet the Team</a></p>
-<div sec:authorize="isAuthenticated()" id="greeting">
-    Signed in as <span sec:authentication="principal.attributes['email']"></span>
+<div class="page-wrapper">
+    <!-- Main Content Area (Two Columns) -->
+    <div class="main-layout-area">
+        <!-- Left Column (Blue Sidebar) -->
+        <aside class="left-sidebar">
+            <canvas id="snowCanvasLeft" class="snow-canvas"></canvas>
+            <h2>Navigation</h2>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Profile</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+            <div sec:authorize="isAuthenticated()" id="greeting" class="user-greeting">
+                Signed in as <span sec:authentication="principal.attributes['email']"></span>
+            </div>
+
+            <!-- Random Music Player (only for authenticated users) -->
+<!--            <div sec:authorize="isAuthenticated()" class="music-player-left-panel">-->
+<!--                <h3>Random Tunes</h3>-->
+<!--                <audio id="randomMusicPlayer" controls loop>-->
+<!--                    &lt;!&ndash; Source will be set by JavaScript &ndash;&gt;-->
+<!--                    Your browser does not support the audio element.-->
+<!--                </audio>-->
+<!--                <p class="autoplay-note">-->
+<!--                    (Click play if music doesn't start automatically due to browser policies.)-->
+<!--                </p>-->
+<!--            </div>-->
+        </aside>
+        <!-- Right Column (Ice Blue Content Area) -->
+        <main class="right-content">
+            <!-- 1. Create Post Section -->
+            <div class="create-post-section">
+                <div class="user-avatar">
+                    <!-- Placeholder for user image -->
+                    <img src="https://via.placeholder.com/40" alt="User Avatar">
+                </div>
+                <div class="post-input-area">
+                    <form action="#" th:action="@{/posts}" th:object="${post}" method="post">
+                        <textarea class="post-textarea" th:field="*{content}" placeholder="Write a post"></textarea>
+                        <div class="post-actions">
+                            <button type="submit" id="submitPostButton" class="btn submit-btn">SUBMIT</button>
+                            <button type="reset" id="resetPostButton"  class="btn discard-btn">RESET</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 2. All Posts Section -->
+            <h2 class="section-subtitle">All Posts</h2>
+            <div class="posts-scroll-container">
+                <ul class="posts-list">
+                    <li th:each="post: ${posts}" class="post-card">
+                        <div class="post-meta">
+                            <!-- Display the username here -->
+                            <span class="post-author" th:text="${post.user.username}"></span>
+                        </div>
+                        <p th:text="${post.content}"></p>
+                    </li>
+                    <!-- This 'th:if' block will only render if the 'posts' collection is empty, providing a user-friendly message. -->
+                    <li th:if="${#lists.isEmpty(posts)}" class="no-posts-message">
+                        <p>No posts yet. Be the first to share your thoughts!</p>
+                    </li>
+                </ul>
+            </div>
+        </main>
+    </div>
 </div>
-
-<form action="#" th:action="@{/posts}" th:object="${post}" method="post">
-    <p>Content: <input type="text" th:field="*{content}" /></p>
-    <p><input type="submit" value="Submit" /> <input type="reset" value="Reset" /></p>
-</form>
-
-<ul class="posts" th:each="post: ${posts}">
-    <li th:text="${post.content}"></li>
-</ul>
 
 </body>
 </html>

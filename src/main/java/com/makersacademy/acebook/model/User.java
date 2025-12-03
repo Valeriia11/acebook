@@ -3,6 +3,8 @@ package com.makersacademy.acebook.model;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.List;
+
 import static java.lang.Boolean.TRUE;
 
 @Data
@@ -14,6 +16,10 @@ public class User {
     private Long id;
     private String username;
     private boolean enabled;
+    private String email;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Post> posts;
 
     public User() {
         this.enabled = TRUE;

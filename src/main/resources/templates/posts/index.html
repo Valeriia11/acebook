@@ -5,61 +5,75 @@
     <meta charset="UTF-8"/>
     <title>Acebook</title>
     <link rel="stylesheet" href="/main.css" />
-</head>
-<style>
-    body {
-      margin: 0;
-      padding: 0;
-    }
+    <!-- Navigational Bar Style Settings -->
+    <style>
+        body {
+          margin: 0;
+          padding: 0;
+        }
 
-    h2, p {
-      margin: 10px;
-    }
+        h2, p {
+          margin: 10px;
+        }
 
-    ul {
-      list-style-type: none;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      background-color: #243e7d;
-    }
+        /* Scoped navbar styles */
+        .navbar {
+          list-style-type: none;
+          margin: 0;
+          padding: 0;
+          overflow: hidden;
+          background-color: #243e7d;
+          position: sticky;
+          top: 0;
+        }
 
-    ul li {
-  float: left;
-  border-right: 1px solid #bbbbbb;
-}
+        .navbar li {
+          float: left;
+          border-right: 1px solid #bbbbbb;
+        }
 
-ul li:last-child {
-  border-right: none;
-}
+        .navbar li:last-child {
+          border-right: none;
+        }
 
-    ul li {
-      float: left;
-    }
+        .navbar li a {
+          display: block;
+          color: white;
+          text-align: center;
+          padding: 14px 16px;
+          text-decoration: none;
+        }
 
-    ul li a {
-      display: block;
-      color: white;
-      text-align: center;
-      padding: 14px 16px;
-      text-decoration: none;
-    }
+        .navbar li a:hover {
+          background-color: #a1d0fc;
+        }
 
-    ul li a:hover {
-      background-color: #a1d0fc;
-    }
-</style>
+        /* Ensure posts list uses default appearance */
+        .posts {
+          list-style-type: disc;
+          margin: 1rem;
+          padding-left: 1.25rem;
+        }
+    </style>
+
+    <!-- Backend configured background add Hex code then rebuild -->
+   <style th:if="${backgroundType}!='image'" th:inline="text">
+        body {
+    background-color: [[${backgroundColor} ?: '#b6e5ed']];
+  }
+    </style>
 </head>
 <body>
 
-<ul>
+<!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
+<ul class="navbar">
+    <li><a href="#title">ACEBOOK by Ice Tiger</a></li>
     <li><a href="#home">Home</a></li>
     <li><a href="#my profile">My Profile</a></li>
     <li><a href="#contact us">Contact Us</a></li>
     <li><a href="#about">About</a></li>
     <li style="float:right"><a href="#Signed in">Signed In</a></li>
 </ul>
-
 
 <h1>Posts</h1>
 
@@ -72,8 +86,8 @@ ul li:last-child {
     <p><input type="submit" value="Submit" /> <input type="reset" value="Reset" /></p>
 </form>
 
-<ul th:each="post: ${posts}">
-    <li th:text="${post.content}" />
+<ul class="posts" th:each="post: ${posts}">
+    <li th:text="${post.content}"></li>
 </ul>
 
 </body>

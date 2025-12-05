@@ -1,0 +1,154 @@
+/* Team pictures (container) */
+.team-container {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 30px;
+margin-top: 5px;
+}
+
+.card {
+width: 250px;
+background: #ffffff;
+border-radius: 10px;
+padding: 10px;
+text-align: center;
+box-shadow: 0 6px 16px rgba(182, 229, 237, 0.7);
+
+}
+
+.card img {
+width: 100%;
+border-radius: 8px;
+margin-bottom: 10px;
+}
+
+.name {
+font-size: 20px;
+font-weight: bold;
+}
+
+.role {
+color: #555;
+margin-bottom: 10px;
+}
+
+/* Team intro */
+.team-intro {
+text-align: center;
+margin-bottom: 30px;
+margin-top: 25px;
+width: 100%;
+}
+
+.team-subtitle {
+text-transform: uppercase;
+letter-spacing: 2px;
+font-size: 1.8rem;
+color: #243e7d;
+font-weight: 600;
+padding: 4px;
+}
+
+.title-line{
+width: 20%;
+margin: 0px auto 0px;
+border: none;
+border-top: 1px solid rgba(182, 229, 237, 0.5);
+padding: 2px;
+}
+.team-title {
+font-size: 1.5rem;
+font-weight: 600;
+color: #243e7d;
+line-height: 1.4;
+
+}
+/* Team intro card*/
+.team-intro-card{
+background: #ffffff;
+padding: 10px 10px;
+border-radius: 12px;
+margin: 40px auto 20px;
+max-width: 600px;
+text-align: center;
+margin-top: 20px;
+box-shadow: 0 6px 16px rgba(182, 229, 237, 0.7);
+}
+/* Section divider */
+.section-divider{
+width: 60%;
+margin: 10px auto 10px;
+border: none;
+border-top: 1px solid rgba(182, 229, 237, 0.5);
+}
+/* General Contacts section */
+.general-contacts {
+text-align: center;
+margin-top: 100px;
+color: #243e7d;
+width: 100%;
+}
+
+.general-title {
+font-size: 18px;
+font-weight: bold;
+margin-bottom: 10px;
+}
+
+.email {
+color: #243e7d;
+margin-bottom: 5px;
+font-size: 16px;
+}
+
+.phone-number {
+color: #243e7d;
+font-size: 16px;
+}
+
+/* Icons row */
+.general-contacts p {
+display: flex;
+justify-content: center;
+gap: 8px;
+align-items: center;
+
+}
+.icon{
+font-size: 20px;
+}
+
+
+
+
+
+body {
+margin: 0;
+padding: 0;
+overflow-x: hidden;
+overflow-y: hidden;
+}
+
+
+.page-wrapper {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+
+.team-intro-card {
+margin-top: 20px !important;
+}
+
+
+.general-contacts {
+margin-top: 70px !important;
+margin-bottom: 40px !important;
+}
+
+
+.team-container {
+margin-bottom: 10px !important;
+}

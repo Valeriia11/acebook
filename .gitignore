@@ -10,3 +10,5 @@ dependency-reduced-pom.xml
 .project
 .settings/
 /src/main/resources/application.yml
+
+**/.DS_Store

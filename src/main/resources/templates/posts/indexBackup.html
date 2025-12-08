@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5" >
+<head lang="en">
+    <meta charset="UTF-8"/>
+    <title>Acebook</title>
+    <link rel="stylesheet" href="/main.css" />
+</head>
+<body>
+<div class="page-wrapper">
+    <!-- Main Content Area (Two Columns) -->
+    <div class="main-layout-area">
+        <!-- Left Column (Yellow/Orange Sidebar) -->
+        <aside class="left-sidebar"></aside>
+
+        <!-- Right Column (White Content Area) -->
+        <main class="right-content">
+
+            <!-- User Greeting (If you want it, place it here, outside the create-post-section) -->
+            <!-- If you want "Signed in as..." to appear, uncomment and style this div -->
+            <!-- <div sec:authorize="isAuthenticated()" id="greeting" class="user-greeting">
+                Signed in as <span sec:authentication="principal.attributes['email']"></span>
+            </div> -->
+
+            <!-- 1. Create Post Section (Correctly isolated) -->
+            <div class="create-post-section">
+                <div class="user-avatar">
+                    <!-- Placeholder for user image -->
+                    <img src="https://via.placeholder.com/40" alt="User Avatar">
+                </div>
+                <div class="post-input-area">
+                    <form action="#" th:action="@{/posts}" th:object="${post}" method="post">
+                        <textarea class="post-textarea" th:field="*{content}" placeholder="Write a post"></textarea>
+                        <div class="post-actions">
+                            <button type="submit" class="btn submit-btn">SUBMIT</button>
+                            <button type="reset" class="btn discard-btn">DISCARD</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 2. All Posts Section (Now a separate, distinct section) -->
+
+            <h2 class="section-subtitle">All Posts</h2>
+            <div class="posts-scroll-container">
+                <ul class="posts-list">
+
+                    <li th:each="post: ${posts}" class="post-card">
+                        <div class="post-meta">
+                            <!-- Display the username here -->
+                            <span class="post-author" th:text="${post.user.username}"></span>
+                        </div>
+                        <p th:text="${post.content}"></p>
+
+                    </li>
+                    <!--
+                        This 'th:if' block will only render if the 'posts' collection is empty,
+                        providing a user-friendly message.
+                    -->
+                    <li th:if="${#lists.isEmpty(posts)}" class="no-posts-message">
+                        <p>No posts yet. Be the first to share your thoughts!</p>
+                    </li>
+                </ul>
+            </div>
+
+            <!--            <ul th:each="post: ${posts}">-->
+            <!--                <li th:text="${post.content}" />-->
+            <!--            </ul>-->
+        </main>
+    </div>
+</div>
+
+
+
+</div>
+
+
+</body>
+</html>
+

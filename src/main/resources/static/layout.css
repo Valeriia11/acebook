@@ -1,0 +1,211 @@
+/* General Body Styling */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column; /* Stack children vertically */
+    min-height: 100vh; /* Ensure body takes full viewport height */
+    background-color: #f0f2f5; /* A light background for the page */
+}
+
+/* Top Header (Orange Bar) */
+.top-header {
+    background-color: #f7c96f; /* Orange colour from the image */
+    padding: 20px;
+    border: 2px solid black;
+    margin: 10px; /* Margin around the header */
+    box-sizing: border-box;
+    text-align: center; /* Centre the text inside */
+    color: #333;
+}
+
+.top-header h1 {
+    margin: 0; /* Remove default margin from h1 */
+    font-size: 1.8em;
+}
+
+/* Page Wrapper for the main content area */
+.page-wrapper {
+    flex: 1; /* Allows this wrapper to grow and take available space */
+    display: flex; /* Make it a flex container for its children */
+    flex-direction: column; /* Stack children vertically if needed, but main-layout-area will handle columns */
+    margin: 10px 10px 10px 10px; /* Matches the side margins of the header, and bottom margin */
+}
+
+/* Main Layout Area (for the two columns: left-sidebar and right-content) */
+.main-layout-area {
+    display: flex; /* Use Flexbox to arrange left and right columns side-by-side */
+    flex: 1; /* Allows this area to grow and fill available vertical space */
+    gap: 5px; /* Space between the left and right columns */
+}
+
+/* Left Column (Blue Sidebar) */
+.left-sidebar {
+    background-color: #095f92; /* Blue colour from the image */
+    width: 250px; /* Fixed width for the sidebar, adjust as needed */
+    min-width: 200px; /* Minimum width to prevent it from becoming too small */
+    padding: 20px;
+    /*border: 2px solid black;
+    box-sizing: border-box;*/
+    /* flex-shrink: 0; */ /* Prevents the sidebar from shrinking */
+    color: #333;
+}
+
+.left-sidebar h2 {
+    margin-top: 0;
+    font-size: 1.4em;
+}
+
+.left-sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.left-sidebar li {
+    margin-bottom: 10px;
+}
+
+.left-sidebar a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.left-sidebar a:hover {
+    color: #0056b3;
+}
+
+.user-greeting {
+    margin-top: 20px;
+    font-style: italic;
+    font-size: 0.9em;
+}
+
+
+/* Right Column (Green Content Area) */
+.right-content {
+    background-color: #b6e5ed; /* Green colour from the image */
+    flex: 1; /* Allows this column to take up all remaining space */
+    padding: 20px;
+   /* border: 2px solid black;
+    box-sizing: border-box;*/
+    display: flex;
+    flex-direction: column; /* Stack content within the right column vertically */
+    gap: 10px; /* Space between sections within the right column */
+}
+
+/* Styles for the post creation section within the right column */
+.create-post-section {
+    display: flex;
+    gap: 15px;
+    background-color: #fff; /* White background for the post creation box */
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.user-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+.post-input-area {
+    flex: 1;
+}
+
+.post-textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.post-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+.submit-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.submit-btn:hover {
+    background-color: #0056b3;
+}
+
+.discard-btn {
+    background-color: #6c757d;
+    color: white;
+}
+
+.discard-btn:hover {
+    background-color: #5a6268;
+}
+
+/* Styles for the all posts section within the right column */
+.section-subtitle {
+    margin-top: 0;
+    color: #333;
+    font-size: 1.5em;
+}
+
+.posts-scroll-container {
+    flex: 1; /* Allows the posts container to take remaining space and scroll if needed */
+    overflow-y: auto; /* Enable vertical scrolling if content overflows */
+    padding-right: 5px; /* Small padding for scrollbar */
+}
+
+.posts-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.post-card {
+    background-color: #fff; /* White background for individual post cards */
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 10px; /* Space between posts */
+    border: 1px solid #eee;
+}
+
+.post-meta {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.post-author {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.post-card p {
+    margin: 0;
+    line-height: 1.5;
+    color: #333;
+}
+
+.no-posts-message {
+    text-align: center;
+    color: #666;

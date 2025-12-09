@@ -127,6 +127,34 @@ public class PostTest {
         Assertions.assertTrue(bodyText.contains(uniqueContent), "Submitted post should appear on the page");
     }
 
+    @Test
+    public void testResetButtonClearsTextRAea() throws Exception {
+        String email = faker.name().username() + "@email.com";
 
+        driver.get("http://localhost:8080/");
+        driver.findElement(By.linkText("Sign up")).click();
+        driver.findElement(By.name("email")).sendKeys(email);
+        driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
+        driver.findElement(By.name("action")).click();
+        Thread.sleep(800);
 
+        String uniqueContent = "selenium-reset-" + System.currentTimeMillis();
+        WebElement postInput = findPostInput();
+        postInput.clear();
+        postInput.sendKeys(uniqueContent);
+
+        // click the reset/discard button (try several selectors like other tests do)
+        clickFirst(
+                By.id("resetPostButton"),
+                By.xpath("//button[text()='DISCARD']"),
+                By.xpath("//button[text()='Discard']"),
+                By.cssSelector("button.discard-btn"),
+                By.cssSelector("button[type='reset']")
+        );
+
+        WebElement textareaAfter = findPostInput();
+        String valueAfter = textareaAfter.getAttribute("value");
+        Assertions.assertTrue(valueAfter == null || valueAfter.isEmpty(), "Textarea should be cleared after reset");
+
+    }
 }

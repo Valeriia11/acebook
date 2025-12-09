@@ -9,4 +9,7 @@ import java.util.List;
 public interface PostRepository extends CrudRepository<Post, Long> {
 
     List<Post> findAllByOrderByTimeofpostDesc();
+
+    // New: find posts for a specific user's username (ordered newest first)
+    List<Post> findAllByUserUsernameOrderByTimeofpostDesc(String username);
 }

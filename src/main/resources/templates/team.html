@@ -1,72 +1,113 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5" >
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
 
 
 <head>
     <meta charset="UTF-8">
     <title>Our Team</title>
-    <link rel="stylesheet" href="/main.css" />
-    <link rel="stylesheet" href="/team.css">
+    <link rel="stylesheet" href="/main.css"/>
+    <link rel="stylesheet" href="/team.css"/>
+    <link rel="stylesheet" href="/layout.css"/>
 </head>
 
-<body>
+<body class="team-body">
 
 <!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
-
-<ul class="navbar">
-    <li><a href="#title">ACEBOOK by Ice Tiger</a></li>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#my profile">My Profile</a></li>
-    <li><a href="#contact us">Contact Us</a></li>
-    <li><a href="#about">About</a></li>
-    <li style="float:right"><a href="#Signed in">Signed In</a></li>
-</ul>
-
-
-<div class="page-wrapper">
-<section style="margin-bottom: 40px;">
-    <section class="team-intro-card">
-        <div class="team-intro">
-        <p class="team-subtitle">our team</p>
-            <div class="title-line"></div>
-        <h2 class="team-title">
-            With Ice Tiger Team, you can expect<br>
-            personalized attention and intelligent engineering.
-        </h2>
-        </div>
-    </section>
-</section>
-
-
-<div class="team-container">
-    <div th:each="m : ${members}" class="card">
-        <img th:src="@{${m.photoUrl}}" alt="photo">
-        <div class="name" th:text="${m.name}"></div>
-        <div class="role" th:text="${m.role}"></div>
-        <p th:text="${m.description}"></p>
-    </div>
+<div>
+    <ul class="navbar">
+        <li><a>ACEBOOK by Ice Tiger</a></li>
+        <li id = "home" ><a href="/posts">Home</a></li>
+        <li id = "my-profile"><a href="/user">My Profile</a></li>
+        <li id = "team" ><a href="/team">Meet the Team</a></li>
+        <li id = "about" ><a href="/about">About</a></li>
+        <li style="float:right" id = "signed-in"><a href="#Signed in">Signed In</a></li>
+    </ul>
 </div>
+<div class="page-wrapper team-page">
+    <div class="main-layout-area">
+        <aside class="left-sidebar">
+            <div class="left-sidebar-user"><a>
+                <h1 id = greeting> Welcome, Joe!</h1>
+                <!-- Default avatar only: the user model is not used here so the template won't depend on `${user}`. -->
+                <img th:src="@{/images/default-avatar.svg}"
+                     src="/images/default-avatar.svg"
+                     alt="user"
+                     id="user-avatar"
+                     class="avatar"/>
+                <h3> Joe Bloggs </h3>
+                <h3> Member for X years </h3>
+                <p id="user-bio">This is the user's current bio.</p>
+                <button id="edit-bio-btn" class="btn-user-edit btn-user-edit-edit" type="button"
+                        aria-label="Edit user bio" title="Edit your bio">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+                         aria-hidden="true" focusable="false">
+                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" fill="#fff" opacity="0.95"/>
+                        <path d="M20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"
+                              fill="#fff" opacity="0.95"/>
+                    </svg>
+                    Edit
+                </button>
+            </a></div>
+            <div class="left-sidebar-music"><a> Music</a></div>
+            <!-- Random Music Player (only for authenticated users) -->
+            <!--            <div sec:authorize="isAuthenticated()" class="music-player-left-panel">-->
+            <!--                <h3>Random Tunes</h3>-->
+            <!--                <audio id="randomMusicPlayer" controls loop>-->
+            <!--                    &lt;!&ndash; Source will be set by JavaScript &ndash;&gt;-->
+            <!--                    Your browser does not support the audio element.-->
+            <!--                </audio>-->
+            <!--                <p class="autoplay-note">-->
+            <!--                    (Click play if music doesn't start automatically due to browser policies.)-->
+            <!--                </p>-->
+            <!--            </div>-->
+            <div class="left-sidebar-quote"><a> Quote</a></div>
+        </aside>
+        <!-- Right Column (Ice Blue Content Area) -->
+        <main class="right-content">
+            <section style="margin-bottom: 40px;">
+                <section class="team-intro-card">
+                    <div class="team-intro">
+                        <p class="team-subtitle">our team</p>
+                        <div class="title-line"></div>
+                        <h2 class="team-title">
+                            With Ice Tiger Team, you can expect<br>
+                            personalized attention and intelligent engineering.
+                        </h2>
+                    </div>
+                </section>
+            </section>
 
 
-<hr class="section-divider">
+            <div class="team-container">
+                <div th:each="m : ${members}" class="card">
+                    <img th:src="@{${m.photoUrl}}" alt="photo">
+                    <div class="name" th:text="${m.name}"></div>
+                    <div class="role" th:text="${m.role}"></div>
+                    <p th:text="${m.description}"></p>
+                </div>
+            </div>
 
-<section class="general-contacts">
-    <p class="general-title">General Contacts</p>
 
-    <p class="email">
-        <span class="icon">📧</span>
-        tiger.team@icetiger.com
-    </p>
+            <hr class="section-divider">
+
+            <section class="general-contacts">
+                <p class="general-title">General Contacts</p>
+
+                <p class="email">
+                    <span class="icon">📧</span>
+                    tiger.team@icetiger.com
+                </p>
 
 
-    <p class="phone-number">
-        <span class="icon">📞</span>
-        +440000044441
-    </p>
+                <p class="phone-number">
+                    <span class="icon">📞</span>
+                    +440000044441
+                </p>
 
-</section>
-
+            </section>
+        </main>
+    </div>
 </div>
 </body>
 

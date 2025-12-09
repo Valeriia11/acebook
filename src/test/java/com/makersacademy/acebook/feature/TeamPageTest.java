@@ -30,7 +30,7 @@ public class TeamPageTest {
     private String testEmail;
 
     @BeforeEach
-    public void setupOnce() {
+    public void setupOnce() throws InterruptedException {
         System.setProperty("webdriver.chrome.driver", "/opt/homebrew/bin/chromedriver");
         driver = new ChromeDriver();
         faker = new Faker();
@@ -42,14 +42,13 @@ public class TeamPageTest {
      // sing up once
 
         driver.get("http://localhost:8080/");
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        Thread.sleep(1000);
         driver.findElement(By.linkText("Sign up")).click();
         driver.findElement(By.name("email")).sendKeys(testEmail);
         driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
         driver.findElement(By.name("action")).click();
-
-
     }
+
     @AfterEach
     public void teardown() {
         driver.quit();
@@ -67,23 +66,19 @@ public class TeamPageTest {
     }
 
     @Test
-    public void teamIntroCardContentIsCorrect() {
-
+    public void teamIntroCardContentIsCorrect() throws InterruptedException {
         driver.get("http://localhost:8080/team");
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        Thread.sleep(1000);
         WebElement introText = driver.findElement(By.className("team-title"));
         String text = introText.getText();
-
         assertTrue(text.contains("Ice Tiger Team"));
     }
 
     @Test
-    public void fourTeamMembersAreDisplayed() {
+    public void fiveTeamMembersAreDisplayed() throws InterruptedException {
         driver.get("http://localhost:8080/team");
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-
+        Thread.sleep(1000);
         List<WebElement> members = driver.findElements(By.className("card"));
-
         assertEquals(5, members.size());
     }
 

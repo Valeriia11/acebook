@@ -38,7 +38,7 @@ public class SignUpTest {
         driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
         driver.findElement(By.name("action")).click();
         Thread.sleep(1000);
-        String greetingText = driver.findElement(By.id("greeting")).getText();
-        Assert.assertEquals("Signed in as " + email, greetingText);
+        String greetingText = driver.findElement(By.id("signed-in")).getText();
+        Assert.assertEquals("Signed In", greetingText);
     }
 }

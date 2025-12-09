@@ -1,3 +1,6 @@
+/* Ensure navbar stays in normal flow; layout uses flex so page-wrapper fills remaining space */
+.navbar { flex: none; }
+
 /* General Body Styling */
 body {
     margin: 0;
@@ -6,6 +9,16 @@ body {
     flex-direction: column; /* Stack children vertically */
     min-height: 100vh; /* Ensure body takes full viewport height */
     background-color: #f0f2f5; /* A light background for the page */
+}
+
+/* When on the team page, use normal document flow so browser scrollbar appears */
+body.team-body {
+    display: block;
+}
+
+/* Ensure full-height flex calculations work */
+html, body {
+    height: 100%;
 }
 
 /* Top Header (Orange Bar) */
@@ -26,17 +39,20 @@ body {
 
 /* Page Wrapper for the main content area */
 .page-wrapper {
-    flex: 1; /* Allows this wrapper to grow and take available space */
-    display: flex; /* Make it a flex container for its children */
-    flex-direction: column; /* Stack children vertically if needed, but main-layout-area will handle columns */
-    margin: 10px 10px 10px 10px; /* Matches the side margins of the header, and bottom margin */
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto; /* fill remaining vertical space below the navbar */
+    margin: 10px;
+    min-height: 0; /* allow children to flex/scroll */
 }
 
 /* Main Layout Area (for the two columns: left-sidebar and right-content) */
 .main-layout-area {
     display: flex; /* Use Flexbox to arrange left and right columns side-by-side */
-    flex: 1; /* Allows this area to grow and fill available vertical space */
+    flex: 1 1 auto;
+    min-height: 0; /* allow its children to manage their own overflowing heights */
     gap: 5px; /* Space between the left and right columns */
+    height: 100%; /* ensure it fills the wrapper's height */
 }
 
 /* Left Column (Blue Sidebar) */
@@ -51,28 +67,21 @@ body {
     color: #333;
 }
 
-.left-sidebar h2 {
-    margin-top: 0;
-    font-size: 1.4em;
+.left-sidebar div {
+    float: none;
+    border-bottom: white 3px solid;
 }
 
-.left-sidebar ul {
-    list-style: none;
-    padding: 0;
-}
-
-.left-sidebar li {
-    margin-bottom: 10px;
+.left-sidebar div li:last-child {
+    border-bottom: none;
 }
 
 .left-sidebar a {
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
     text-decoration: none;
-    color: #333;
-    font-weight: bold;
-}
-
-.left-sidebar a:hover {
-    color: #0056b3;
 }
 
 .user-greeting {
@@ -80,6 +89,7 @@ body {
     font-style: italic;
     font-size: 0.9em;
 }
+.left-sidebar-user h1 { font-size: 1.05rem; margin: 0.25rem 0; }
 
 
 /* Right Column (Green Content Area) */
@@ -87,11 +97,20 @@ body {
     background-color: #b6e5ed; /* Green colour from the image */
     flex: 1; /* Allows this column to take up all remaining space */
     padding: 20px;
-   /* border: 2px solid black;
-    box-sizing: border-box;*/
     display: flex;
     flex-direction: column; /* Stack content within the right column vertically */
     gap: 10px; /* Space between sections within the right column */
+    min-height: 0; /* allow inner scrollable children to work */
+    height: 100%; /* ensure full height to let children (posts-scroll-container) fill and scroll */
+}
+
+/* Ensure posts-scroll-container doesn't constrain height (override earlier max-height) */
+.posts-scroll-container {
+    /* Make the posts list take the remaining vertical space inside the right column
+       and be the internal scroller. This preserves the contained scroller behavior. */
+    flex: 1 1 auto;
+    min-height: 0; /* necessary for flexbox overflow to function */
+    overflow-y: auto;
 }
 
 /* Styles for the post creation section within the right column */
@@ -172,6 +191,7 @@ body {
     flex: 1; /* Allows the posts container to take remaining space and scroll if needed */
     overflow-y: auto; /* Enable vertical scrolling if content overflows */
     padding-right: 5px; /* Small padding for scrollbar */
+    min-height: 0; /* necessary for flexbox overflow to function */
 }
 
 .posts-list {
@@ -208,4 +228,85 @@ body {
 
 .no-posts-message {
     text-align: center;
-    color: #666;
+    color: #666;}
+
+.avatar {
+    width: 80px; /* adjust size as needed */
+    height: 80px;
+    border-radius: 50%; /* makes it a circle */
+    object-fit: cover; /* preserve aspect and crop */
+    display: block;
+    margin: 0.5rem auto; /* center inside its container */
+    border: 2px solid rgba(255,255,255,0.25);
+    background-color: #ffffff22; /* subtle background if no src */
+}
+
+.btn-user-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg,#2b6be6 0%,#4db0ff 100%);
+    box-shadow: 0 2px 8px rgba(43,107,230,0.12);
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+.btn-user-edit:focus { outline: 3px solid rgba(77,176,255,0.18); outline-offset: 2px; }
+.btn-user-edit:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(43,107,230,0.12); }
+.btn-user-edit:active { transform: translateY(-1px); }
+
+.btn-user-edit-edit { background: linear-gradient(180deg,#1f5bd6 0%,#2b6be6 100%); }
+.btn-user-edit .icon { width: 16px; height: 16px; display: inline-block; flex-shrink: 0; }
+
+/* debug outlines removed */
+
+/* Team page specific adjustments */
+.team-page {
+    margin: 0; /* remove page wrapper margin for this page so content fills the area */
+}
+
+/* Reduce inner padding on the right-content for the team page to match visual design */
+.team-page .right-content {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* Team page explicit-height rules */
+:root {
+    --nav-height: 56px; /* if your navbar is taller, increase this value (e.g. 64px) */
+}
+
+/* Team wrapper: restore normal document flow and let the page scroll */
+.page-wrapper.team-page {
+    display: block;
+    flex: none;
+    margin: 10px;
+    min-height: 0;
+    overflow: visible; /* let the document scroll normally */
+}
+
+.page-wrapper.team-page .main-layout-area {
+    display: flex;
+    align-items: stretch;
+    gap: 5px;
+    height: auto; /* allow content to determine height */
+}
+
+.page-wrapper.team-page .left-sidebar,
+.page-wrapper.team-page .right-content {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+}
+
+.page-wrapper.team-page .posts-scroll-container {
+    flex: none;
+    min-height: 0;
+    overflow-y: auto; /* keep posts list scrollable if it's too long */
+}

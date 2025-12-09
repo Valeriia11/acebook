@@ -93,10 +93,9 @@
 }
 
 /* --- All Posts Section --- */
+/* Removed hard max-height so the flex layout controls the posts container height; keep padding for scrollbar */
 .posts-scroll-container {
-    max-height: calc(100vh - 400px); /* Adjust this value based on your header/other elements' height */
-    overflow-y: auto; /* Enables vertical scrolling */
-    padding-right: 10px; /* Space for scrollbar */
+    padding-right: 10px;
 }
 
 .posts-list {
@@ -121,21 +120,22 @@
 
 /* Adjustments for the main content area to accommodate new elements */
 .right-content {
-/* Ensure padding is consistent */
-    padding: 2
+    padding: 0px;
+}
 
+/* Global reset */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/*html, body {
-    height: 100%;
-    font-family: serif; /* Matches the font style in the image */
-    color: #000; /* Default text color */
-    background-color: #f0f0f0; /* Light background for the page */
-}*/
+
+/* Layout rules are centralized in layout.css to avoid conflicts. If you need to customize layout,
+   edit src/main/resources/static/layout.css instead of duplicating rules here. */
+
+/* Removed duplicate .page-wrapper, .right-content, .posts-scroll-container, and navbar rules to
+   prevent conflicting styles. */
 
 .page-wrapper {
     display: flex;

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
-<head lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head>
     <meta charset="UTF-8"/>
     <title>Acebook</title>
     <!-- Your existing main.css for application-specific styles -->
@@ -11,63 +11,77 @@
 
     <!-- Backend configured background add Hex code then rebuild -->
     <style th:if="${backgroundType}!='image'" th:inline="text">
-<!--        body {-->
-<!--            background-color: [[${backgroundColor} ?: '#e0f2f7']]; /* Default ice blue background */-->
-<!--        }-->
+/* Avatar style: make user image circular */
+
+
+/* Slightly smaller heading appearance in sidebar */
+.left-sidebar-user h1 { font-size: 1.05rem; margin: 0.25rem 0; }
+
+/* Add a little spacing between bio text and the edit button */
+#bio-section { margin-top: 0.5rem; }
+
+/* Compact, reusable button styles for the Edit button */
     </style>
 </head>
 <body>
-<!-- The navbar itself will now handle its own styling and positioning -->
-<ul class="navbar">
-    <li><a href="#title">ACEBOOK by Ice Tiger</a></li>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#my profile">My Profile</a></li>
-    <li><a href="/team">Meet the Team</a></li>
-    <li><a href="#about">About</a></li>
-
-
-    <!-- This flex-spacer pushes the following items to the far right -->
-    <li class="flex-spacer"></li>
-
-    <!-- Signed In link -->
-    <li><a href="#Signed in">Signed In</a></li>
-</ul>
-
+<!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
+<div>
+    <ul class="navbar">
+        <li><a>ACEBOOK by Ice Tiger</a></li>
+        <li id = "home" ><a href="/posts">Home</a></li>
+        <li id = "my-profile"><a href="/user">My Profile</a></li>
+        <li id = "team" ><a href="/team">Meet the Team</a></li>
+        <li id = "about" ><a href="/about">About</a></li>
+        <li style="float:right" id = "signed-in"><a href="#Signed in">Signed In</a></li>
+    </ul>
+</div>
 <div class="page-wrapper">
-    <!-- Main Content Area (Two Columns) -->
     <div class="main-layout-area">
-        <!-- Left Column (Blue Sidebar) -->
-        <aside class="left-sidebar">
-            <canvas id="snowCanvasLeft" class="snow-canvas"></canvas>
-            <h2>Navigation</h2>
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Profile</a></li>
-                <li><a href="#">Settings</a></li>
-            </ul>
-            <div sec:authorize="isAuthenticated()" id="greeting" class="user-greeting">
-                Signed in as <span sec:authentication="principal.attributes['email']"></span>
-            </div>
-
-            <!-- Random Music Player (only for authenticated users) -->
-<!--            <div sec:authorize="isAuthenticated()" class="music-player-left-panel">-->
-<!--                <h3>Random Tunes</h3>-->
-<!--                <audio id="randomMusicPlayer" controls loop>-->
-<!--                    &lt;!&ndash; Source will be set by JavaScript &ndash;&gt;-->
-<!--                    Your browser does not support the audio element.-->
-<!--                </audio>-->
-<!--                <p class="autoplay-note">-->
-<!--                    (Click play if music doesn't start automatically due to browser policies.)-->
-<!--                </p>-->
-<!--            </div>-->
-        </aside>
+    <aside class="left-sidebar">
+        <div class="left-sidebar-user"><a>
+            <h1 id = "greeting"> Welcome, Joe!</h1>
+             <!-- Default avatar only: the user model is not used here so the template won't depend on `${user}`. -->
+             <img th:src="@{/images/default-avatar.svg}"
+                  src="/images/default-avatar.svg"
+                  alt="user"
+                  id="user-avatar"
+                  class="avatar" />
+            <h3> Joe Bloggs </h3>
+             <h3> Member for X years </h3>
+             <p id="user-bio">This is the user's current bio.</p>
+            <button id="edit-bio-btn" class="btn-user-edit .btn-user-edit-edit" type="button" aria-label="Edit user bio" title="Edit your bio">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" fill="#fff" opacity="0.95"/>
+                    <path d="M20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" fill="#fff" opacity="0.95"/>
+                </svg>
+                Edit
+            </button>
+         </a></div>
+        <div class="left-sidebar-music"><a> Music</a></div>
+        <!-- Random Music Player (only for authenticated users) -->
+        <!--            <div sec:authorize="isAuthenticated()" class="music-player-left-panel">-->
+        <!--                <h3>Random Tunes</h3>-->
+        <!--                <audio id="randomMusicPlayer" controls loop>-->
+        <!--                    &lt;!&ndash; Source will be set by JavaScript &ndash;&gt;-->
+        <!--                    Your browser does not support the audio element.-->
+        <!--                </audio>-->
+        <!--                <p class="autoplay-note">-->
+        <!--                    (Click play if music doesn't start automatically due to browser policies.)-->
+        <!--                </p>-->
+        <!--            </div>-->
+        <div class="left-sidebar-quote"><a> Quote</a></div>
+    </aside>
         <!-- Right Column (Ice Blue Content Area) -->
         <main class="right-content">
             <!-- 1. Create Post Section -->
             <div class="create-post-section">
                 <div class="user-avatar">
                     <!-- Placeholder for user image -->
-                    <img src="https://via.placeholder.com/40" alt="User Avatar">
+                    <img th:src="@{/images/default-avatar.svg}"
+                         src="/images/default-avatar.svg"
+                         alt="user"
+                         id="user-avatar_post"
+                         class="avatar" />
                 </div>
                 <div class="post-input-area">
                     <form action="#" th:action="@{/posts}" th:object="${post}" method="post">
@@ -79,7 +93,6 @@
                     </form>
                 </div>
             </div>
-
             <!-- 2. All Posts Section -->
             <h2 class="section-subtitle">All Posts</h2>
             <div class="posts-scroll-container">
@@ -100,6 +113,5 @@
         </main>
     </div>
 </div>
-
 </body>
 </html>

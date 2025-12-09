@@ -47,8 +47,9 @@ public class TeamPageTest {
         driver.findElement(By.name("email")).sendKeys(testEmail);
         driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
         driver.findElement(By.name("action")).click();
-    }
 
+
+    }
     @AfterEach
     public void teardown() {
         driver.quit();
@@ -71,6 +72,7 @@ public class TeamPageTest {
         Thread.sleep(2000);
         WebElement introText = driver.findElement(By.className("team-title"));
         String text = introText.getText();
+
         assertTrue(text.contains("Ice Tiger Team"));
     }
 
@@ -79,6 +81,7 @@ public class TeamPageTest {
         driver.get("http://localhost:8080/team");
         Thread.sleep(1000);
         List<WebElement> members = driver.findElements(By.className("card"));
+
         assertEquals(5, members.size());
     }
 

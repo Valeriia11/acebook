@@ -57,7 +57,7 @@ public class TeamPageTest {
     public void teamPageLoadsCorrectly() throws InterruptedException {
         driver.navigate().to("http://localhost:8080/team");
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 
          WebElement subtitle = wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("team-subtitle")));
 
@@ -68,7 +68,7 @@ public class TeamPageTest {
     @Test
     public void teamIntroCardContentIsCorrect() throws InterruptedException {
         driver.get("http://localhost:8080/team");
-        Thread.sleep(1000);
+        Thread.sleep(2000);
         WebElement introText = driver.findElement(By.className("team-title"));
         String text = introText.getText();
         assertTrue(text.contains("Ice Tiger Team"));

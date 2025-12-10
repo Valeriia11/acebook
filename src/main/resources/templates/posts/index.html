@@ -29,7 +29,8 @@
     <ul class="navbar">
         <li><a>ACEBOOK by Ice Tiger</a></li>
         <li id = "home" ><a href="/posts">Home</a></li>
-        <li id = "my-profile"><a href="/user">My Profile</a></li>
+        <li sec:authorize="isAuthenticated()" id="my-profile-auth"><a th:href="@{/posts(user=${#authentication.principal.attributes['email']})}">My Profile</a></li>
+        <li sec:authorize="isAnonymous()" id="my-profile-anon"><a href="/user">My Profile</a></li>
         <li id = "team" ><a href="/team">Meet the Team</a></li>
         <li id = "about" ><a href="/about">About</a></li>
         <li style="float:right" id = "signed-in"><a href="#Signed in">Signed In</a></li>
@@ -99,8 +100,11 @@
                 <ul class="posts-list">
                     <li th:each="post: ${posts}" class="post-card">
                         <div class="post-meta">
-                            <!-- Display the username here -->
-                            <span class="post-author" th:text="${post.user.username}"></span>
+                            <!-- Display the username here as a clickable link to filter by user -->
+                            <span class="post-author" th:if="${post.user != null}">
+                                <a th:href="@{/posts(user=${post.user.username})}" th:text="${post.user.username}" title="View posts by this user"></a>
+                            </span>
+                            <span class="post-author" th:if="${post.user == null}">Unknown</span>
                         </div>
                         <p th:text="${post.content}"></p>
                     </li>

@@ -26,9 +26,17 @@ public class PostsController {
     UserRepository userRepository;
 
     @GetMapping("/posts")
-    public String index(Model model) {
+    public String index(Model model, @RequestParam(name = "user", required = false) String username) {
 
-        List<Post> posts = repository.findAllByOrderByTimeofpostDesc();
+        List<Post> posts;
+        if (username != null && !username.isBlank()) {
+            posts = repository.findAllByUserUsernameOrderByTimeofpostDesc(username);
+            model.addAttribute("viewingUser", username);
+        } else {
+            posts = repository.findAllByOrderByTimeofpostDesc();
+            model.addAttribute("viewingUser", null);
+        }
+
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
         return "posts/index";

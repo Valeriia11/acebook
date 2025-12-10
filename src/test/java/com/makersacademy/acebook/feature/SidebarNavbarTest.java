@@ -1,6 +1,7 @@
 package com.makersacademy.acebook.feature;
 
 import com.github.javafaker.Faker;
+import org.junit.Assert;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -60,6 +61,17 @@ public class SidebarNavbarTest {
         assert (driver.findElement(By.id("greeting")).getText().contains("Welcome,"));
 
         //more tests to be added as pages create
+        driver.findElement(By.id("my-profile-auth")).click();
+        Thread.sleep(500);
+        assert (driver.getCurrentUrl().contains("http://localhost:8080/posts?user"));
+        assert (driver.findElement(By.id("greeting")).getText().contains("Welcome,"));}
 
+        //more tests to be added as pages created
+
+        @Test
+        public void TestHeaderIsPresent() throws InterruptedException {
+            String bodyText = driver.findElement(By.className("navbar")).getText();
+            Assert.assertTrue(bodyText.contains("ACEBOOK"));
+
+        }
     }
-}

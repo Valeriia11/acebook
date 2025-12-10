@@ -89,7 +89,8 @@ html, body {
     font-style: italic;
     font-size: 0.9em;
 }
-.left-sidebar-user h1 { font-size: 1.05rem; margin: 0.25rem 0; }
+.left-sidebar-user h1 {
+font-size: 1.05rem; margin: 0.25rem 0; }
 
 
 /* Right Column (Green Content Area) */

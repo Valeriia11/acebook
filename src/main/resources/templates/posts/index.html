@@ -83,7 +83,7 @@
 <!--                            (Click play if music doesn't start automatically due to browser policies.)-->
                         </a>
                     </div>
-        <div class="left-sidebar-quote"><a> Quote</a>
+        <div class="left-sidebar-quote"><a></a>
             <div class="daily-motivation-box">
                 <h3>Daily Motivation</h3>
 
@@ -91,8 +91,12 @@
                    th:text="${dailyQuote.text}">
                     Loading motivation...
                 </p>
-            </div></div>
+            </div>
+        </div>
+
     </aside>
+
+
         <!-- Right Column (Ice Blue Content Area) -->
         <main class="right-content">
             <!-- 1. Create Post Section -->
@@ -114,6 +118,22 @@
                         </div>
                     </form>
                 </div>
+                <div class="santa-box">
+                    <h3 class="santa-title">Write a Message to Santa 🎅</h3>
+
+                    <textarea id="santaMessage"
+                              class="santa-textarea"
+                              placeholder="Write your message here..."></textarea>
+
+                    <button class="santa-button" onclick="sendSantaMessage()">
+                        Send to North Pole
+                    </button>
+
+                    <p id="santaSuccess" class="santa-success" style="display:none;">
+                        Message sent!
+                    </p>
+                </div>
+
             </div>
             <!-- 2. All Posts Section -->
             <h2 class="section-subtitle">😊✨Every Single Story! Unleash the Scroll 😊✨</h2>
@@ -132,10 +152,17 @@
                     <!-- This 'th:if' block will only render if the 'posts' collection is empty, providing a user-friendly message. -->
                     <li th:if="${#lists.isEmpty(posts)}" class="no-posts-message">
                         <p>No posts yet. Be the first to share your thoughts!</p>
+
                     </li>
                 </ul>
+
             </div>
+
         </main>
+    </div>
+</div>
+
+</main>
     </div>
 </div>
 <script th:inline="javascript">
@@ -215,5 +242,31 @@
         }
     });
 </script>
+
+<!-- Santa Claus box script -->
+<script>
+    function sendSantaMessage() {
+    const textarea = document.getElementById("santaMessage");
+    const successMsg = document.getElementById("santaSuccess");
+
+    const message = textarea.value.trim();
+    if (message.length === 0) {
+    alert("Please write a message first!");
+    return;
+    }
+
+    // show success message
+    successMsg.style.display = "block";
+
+    // clear textarea
+    textarea.value = "";
+
+    // hide after 2 seconds
+    setTimeout(() => {
+    successMsg.style.display = "none";
+    }, 2000);
+    }
+</script>
+
 </body>
 </html>

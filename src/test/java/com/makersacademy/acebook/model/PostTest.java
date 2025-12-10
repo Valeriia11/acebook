@@ -118,7 +118,7 @@ public class PostTest {
     public void testHeaderIsPresent() throws InterruptedException {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("navbar")));
         String bodyText = driver.findElement(By.className("navbar")).getText();
-        Assertions.assertTrue(bodyText.contains("ACEBOOK"));
+        Assertions.assertTrue(bodyText.contains("POWERHOUSE"), "Navbar should contain POWERHOUSE text");
 
     }
 

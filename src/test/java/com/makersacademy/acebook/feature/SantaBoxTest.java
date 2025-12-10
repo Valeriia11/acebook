@@ -57,9 +57,9 @@ public class SantaBoxTest {
 
 
     @Test
-    public void santaBoxIsVisibleOnHomePage() {
+    public void santaBoxIsVisibleOnHomePage() throws InterruptedException {
         driver.get("http://localhost:8080/");
-
+        Thread.sleep(1000);
         WebElement santaBox = driver.findElement(By.className("santa-box"));
         WebElement santaTitle = driver.findElement(By.className("santa-title"));
 
@@ -71,9 +71,9 @@ public class SantaBoxTest {
 // 2. — btn "Send to North Pole" works
 
     @Test
-    public void santaBoxInputAndButtonWork() {
+    public void santaBoxInputAndButtonWork() throws InterruptedException {
         driver.get("http://localhost:8080/");
-
+        Thread.sleep(1000);
         WebElement textarea = driver.findElement(By.className("santa-textarea"));
         WebElement sendButton = driver.findElement(By.className("santa-button" ));
 

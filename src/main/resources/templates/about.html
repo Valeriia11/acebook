@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+
+
+<head>
+    <meta charset="UTF-8">
+    <title>About Us</title>
+    <link rel="stylesheet" href="/main.css"/>
+    <link rel="stylesheet" href="/team.css"/>
+    <link rel="stylesheet" href="/layout.css"/>
+    <style>
+        .about-title {
+            font-size: 1.6rem;
+            margin-top: 0.25rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        .about-description {
+            max-width: 70ch;
+            margin: 0.25rem auto 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            text-align: center;
+            padding: 0 1rem;
+            color: inherit;
+        }
+        /* Loopy italic 'With love Icetigers' style */
+        .with-love {
+            font-family: 'Pacifico', 'Segoe Script', 'Brush Script MT', cursive;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #243e7d;
+            text-align: right;
+            margin-top: 0.5rem;
+            margin-right: 1.5rem;
+            letter-spacing: 0.5px;
+            /* subtle transform to give a handwritten tilt */
+            transform: rotate(-1.5deg);
+        }
+    </style>
+</head>
+
+<body class="team-body">
+
+<!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
+<div>
+    <ul class="navbar">
+        <li><a>POWERHOUSE by Ice Tiger</a></li>
+        <li id = "home" ><a href="/posts">Home</a></li>
+        <li sec:authorize="isAuthenticated()" id="my-profile-auth"><a th:href="@{/posts(user=${#authentication.principal.attributes['email']})}">My Profile</a></li>
+        <li sec:authorize="isAnonymous()" id="my-profile-anon"><a href="/user">My Profile</a></li>
+        <li id = "team" ><a href="/team">Meet The Team</a></li>
+        <li id = "about" ><a href="/about">About Us</a></li>
+        <li style="float:right" id = "signed-in"><a href="#Signed in">Signed In</a></li>
+    </ul>
+</div>
+<div class="page-wrapper team-page">
+    <div class="main-layout-area">
+        <aside class="left-sidebar">
+            <div class="left-sidebar-user"><a>
+                <h1 id="greeting">
+                    <span th:if="${firstName != null}">Welcome, <span th:text="${firstName}"></span>!</span>
+                    <span th:unless="${firstName != null}">Welcome, Guest</span>
+                </h1>
+                <!-- Default avatar only: the user model is not used here so the template won't depend on `${user}`. -->
+                <img th:src="${picture}"
+                     src="/images/default-avatar.svg"
+                     alt="user"
+                     id="user-avatar"
+                     class="avatar" />
+                <h3>
+                    <span th:text="${firstName}"></span>
+                    <span th:if="${lastName != null}"> <span th:text="${lastName}"></span></span>
+                    <span th:if="${firstName == null and lastName == null}">Guest User</span>
+                </h3>
+                <h3 th:if="${memberDuration != null}">Member for <span th:text="${memberDuration}"></span></h3>
+                <h3 th:if="${memberDuration == null and firstName != null}">Member</h3>
+                <p id="user-bio" th:text="${bio} ?: 'This user has not yet added a bio.'">This is the user's current bio.</p>
+                <a id="edit-bio-btn" class="btn-user-edit btn-user-edit-edit" href="/registration" aria-label="Edit user bio" title="Edit your bio">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" fill="#fff" opacity="0.95"/>
+                        <path d="M20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" fill="#fff" opacity="0.95"/>
+                    </svg>
+                    Edit
+                </a>
+            </a></div>
+            <div class="left-sidebar-music"><a>
+                <!-- Guitar Icon (example - you can replace with your preferred guitar SVG path) -->
+                <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/> <!-- This is a music note path, not a guitar. Let's use a proper guitar path. -->
+                </svg>
+                Music
+                <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/>
+                </svg>
+            </a>
+            </div>
+            <!--         Random Music Player (only for authenticated users)-->
+            <div sec:authorize="isAuthenticated()" class="music-player-left-panel">
+                <p>          <audio id="randomMusicPlayer" controls loop>
+                    <!-- Source is set by JavaScript -->
+                    Your browser does not support the audio element.
+                </audio></p>
+                <p id="currentSongName">Loading music...</p>
+                <!-- CORRECTED: Cleaned up the button classes -->
+                <button id="nextSongBtn">Next Song</button>
+                <p class="autoplay-note">
+                    <!--                            (Click play if music doesn't start automatically due to browser policies.)-->
+                </p>
+            </div>
+            <div class="left-sidebar-quote"><a></a>
+                <div class="daily-motivation-box">
+                    <h3>Daily Motivation</h3>
+
+                    <p class="motivation-text"
+                       th:text="${dailyQuote.text}">
+                        Loading motivation...
+                    </p>
+                </div>
+            </div>
+        </aside>
+        <!-- Right Column (Ice Blue Content Area) -->
+        <main class="right-content">
+            <section style="margin-bottom: 40px;">
+                <section class="team-intro-card">
+                    <div class="team-intro">
+                        <section class="team-intro-card">
+                            <div class="team-intro">
+                                <p class="team-subtitle">What We Stand For</p>
+                                <div class="title-line"></div>
+
+                                <h2 class="about-title">Bringing joy through music and inspiration</h2>
+
+                                <p class="about-description">
+                                    We built this platform to bring joy and lift spirits by combining music and positive inspiration — encouraging users to share songs, uplifting messages, and small celebrations so everyone can discover moments that brighten their day and support each other’s wellbeing. Come recharge. Let us be your Powerhouse
+                                </p>
+                                <p class="with-love">With love Ice Tiger</p>
+                                <img src="/images/tiger.jpeg" alt="Ice Tiger Image" class="tiger-image"/>
+
+                    </div>
+                </section>
+                    </div>
+            </section>
+            </section>
+        </main>
+    </div>
+</div>
+
+
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        const musicPlayer = document.getElementById('randomMusicPlayer');
+        const currentSongNameDisplay = document.getElementById('currentSongName');
+        const nextSongBtn = document.getElementById('nextSongBtn'); // Get the next song button
+
+        // Thymeleaf injects the list of audio file paths from the server-side model here.
+        const audioFiles = /*[[${audioFiles}]]*/ [];
+
+        // Function to select a random song, update the player, and display its name
+        function playRandomSong(shouldAttemptPlay = true) {
+            if (!musicPlayer || audioFiles.length === 0) {
+                if (currentSongNameDisplay) {
+                    currentSongNameDisplay.textContent = "No music available.";
+                }
+                if (nextSongBtn) {
+                    nextSongBtn.disabled = true; // Disable button if no music
+                }
+                return;
+            }
+
+            // Select a random audio file from the array
+            const randomIndex = Math.floor(Math.random() * audioFiles.length);
+            const randomAudioSrc = audioFiles[randomIndex];
+
+            // Set the source of the audio player
+            musicPlayer.src = randomAudioSrc;
+
+            // --- Extract and display song name ---
+            if (currentSongNameDisplay) {
+                const filename = randomAudioSrc.split('/').pop();
+                const songNameWithoutExtension = filename.split('.').slice(0, -1).join('.');
+                const formattedSongName = songNameWithoutExtension
+                    .replace(/[_.-]/g, ' ')
+                    .replace(/\b\w/g, char => char.toUpperCase());
+
+                currentSongNameDisplay.textContent = "Now Playing: " + formattedSongName;
+            }
+            // --- END Extract and display song name ---
+
+            // Attempt to play the audio if requested
+            if (shouldAttemptPlay) {
+                musicPlayer.play().catch(error => {
+                    console.log("Autoplay prevented:", error);
+                    const autoplayNote = document.querySelector('.autoplay-note');
+                    if (autoplayNote) {
+                        autoplayNote.textContent = "Make some noise! press play!";
+                    }
+                    if (currentSongNameDisplay) {
+                        // Update message if autoplay fails
+                        const filename = randomAudioSrc.split('/').pop();
+                        const songNameWithoutExtension = filename.split('.').slice(0, -1).join('.');
+                        const formattedSongName = songNameWithoutExtension
+                            .replace(/[_.-]/g, ' ')
+                            .replace(/\b\w/g, char => char.toUpperCase());
+                        currentSongNameDisplay.textContent = "Music ready: " + formattedSongName + " (Click play)";
+                    }
+                });
+            }
+        }
+
+        // Set initial volume
+        if (musicPlayer) {
+            musicPlayer.volume = 0.3;
+        }
+
+        // Play a random song when the page loads
+        playRandomSong(true); // Attempt to play on load
+
+        // Add event listener for the "Next Song" button
+        if (nextSongBtn) {
+            nextSongBtn.addEventListener('click', function() {
+                playRandomSong(true); // Attempt to play when button is clicked
+            });
+        }
+    });
+</script>
+</body>
+
+</html>

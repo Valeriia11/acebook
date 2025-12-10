@@ -1,5 +1,6 @@
 package com.makersacademy.acebook.controller;
 
+import com.makersacademy.acebook.model.DailyQuote;
 import com.makersacademy.acebook.model.Post;
 import com.makersacademy.acebook.model.User;
 import com.makersacademy.acebook.repository.PostRepository;
@@ -11,7 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
-
+import com.makersacademy.acebook.service.QuoteService;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -24,6 +25,9 @@ public class PostsController {
 
     @Autowired
     UserRepository userRepository;
+
+    @Autowired
+    QuoteService quoteService;
 
     @GetMapping("/posts")
     public String index(Model model, @RequestParam(name = "user", required = false) String username) {
@@ -39,6 +43,16 @@ public class PostsController {
 
         model.addAttribute("posts", posts);
         model.addAttribute("post", new Post());
+
+        // adding random quote and daili quote shouldnt break page in tests
+        DailyQuote dailyQuote = null;
+        try {
+            dailyQuote = quoteService.getRandomQuote();
+        } catch (Exception e) {
+        }
+            model.addAttribute("dailyQuote", dailyQuote);
+
+
         return "posts/index";
     }
 

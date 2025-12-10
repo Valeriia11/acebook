@@ -7,15 +7,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
 import java.time.Duration;
 
 public class SidebarNavbarTest {
     WebDriver driver;
     Faker faker;
     private String testEmail;
+    private WebDriverWait wait;
 
     @BeforeEach
     public void setupOnce() throws InterruptedException {
@@ -23,11 +25,10 @@ public class SidebarNavbarTest {
         driver = new ChromeDriver();
         faker = new Faker();
 
+        wait = new WebDriverWait(driver, Duration.ofSeconds(20));
         //create email once
 
         testEmail = faker.name().username() + "@email.com";
-
-        // sing up once
 
         driver.get("http://localhost:8080/");
         Thread.sleep(1000);
@@ -72,6 +73,51 @@ public class SidebarNavbarTest {
         public void TestHeaderIsPresent() throws InterruptedException {
             String bodyText = driver.findElement(By.className("navbar")).getText();
             Assert.assertTrue(bodyText.contains("ACEBOOK"));
-
-        }
     }
+
+    @Test
+    public void musicTextIsDisplayedInSidebar() {
+        // Ensure we are on the posts page where the sidebar is visible
+        driver.navigate().to("http://localhost:8080/posts");
+        wait.until(ExpectedConditions.urlContains("/posts"));
+
+        // Find the element containing the "Music" text in the sidebar
+        // We use cssSelector to target the 'a' tag within the 'left-sidebar-music' div
+        WebElement musicLink = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".left-sidebar-music a")));
+
+        // Assert that the text of this element contains "Music"
+        assert musicLink.getText().contains("Music") : "Expected 'Music' text to be displayed in the sidebar, but it was not.";
+    }
+
+    @Test
+    public void autoplayNoteTextIsDisplayed() {
+        // Ensure we are on the posts page where the music player is visible
+        driver.navigate().to("http://localhost:8080/posts");
+        wait.until(ExpectedConditions.urlContains("/posts"));
+
+        // Find the element containing the autoplay note
+        WebElement autoplayNote = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".autoplay-note")));
+
+        // Assert that the text of this element contains the expected message
+        String expectedText = "Make some noise! press play!";
+        assert autoplayNote.getText().contains(expectedText) :
+                "Expected autoplay note to contain '" + expectedText + "', but found '" + autoplayNote.getText() + "'";
+    }
+
+    @Test
+    public void nextSongButtonIsDisplayedAndClickable() {
+
+        driver.navigate().to("http://localhost:8080/posts");
+        wait.until(ExpectedConditions.urlContains("/posts"));
+
+        // Find the "Next Song" button
+        WebElement nextSongButton = wait.until(ExpectedConditions.elementToBeClickable(By.id("nextSongBtn")));
+        assert nextSongButton.isDisplayed() : "Next Song button is not displayed.";
+        // Assert that the button is enabled (clickable)
+        assert nextSongButton.isEnabled() : "Next Song button is not enabled.";
+        nextSongButton.click();
+
+    }
+}
+
+

@@ -289,6 +289,116 @@
     background-color: #5a6268;
 }
 
+.music-player-left-panel audio {
+    width: 100%; /* Make the audio player take up 100% of its parent's width */
+    box-sizing: border-box; /* Include padding and border in the element's total width */
+    max-width: 100%; /* Ensure it doesn't exceed 100% even if its default is larger */
+}
+
+/* Optional: Add some padding to the music player container for better aesthetics */
+.music-player-left-panel {
+    padding: 10px; /* Adjust as needed */
+}
+
+/* Avatar style: make user image circular */
+.avatar {
+    border-radius: 50%;
+    width: 80px; /* Example size, adjust as needed */
+    height: 80px; /* Example size, adjust as needed */
+    object-fit: cover; /* Ensures image covers the area without distortion */
+    margin-bottom: 10px;
+}
+
+/* Slightly smaller heading appearance in sidebar */
+.left-sidebar-user h1 {
+    font-size: 1.05rem;
+    margin: 0.25rem 0;
+}
+
+/* Add a little spacing between bio text and the edit button */
+#bio-section {
+    margin-top: 0.5rem;
+}
+
+/* Compact, reusable button styles for the Edit button */
+.btn-user-edit {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3em 0.6em;
+    font-size: 0.85em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-user-edit:hover {
+    background-color: #e0e0e0;
+}
+
+.btn-user-edit .icon {
+    width: 1em;
+    height: 1em;
+    margin-right: 0.3em;
+}
+
+/* Style for song name display */
+#currentSongName {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 0.5em;
+    text-align: center;
+}
+
+/* Style for the Next Song button */
+#nextSongBtn {
+    display: block; /* Make it take full width */
+    width: fit-content; /* Adjust width to content */
+    margin: 10px auto 0 auto; /* Center the button and add some top margin */
+    padding: 8px 15px;
+    background-color: #007bff; /* Example: Deloitte blue or similar */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.2s ease;
+}
+#nextSongBtn:hover {
+    background-color: #0056b3;
+}
+#nextSongBtn:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.music-icon {
+    width: 1em; /* Makes the icon size relative to the font size of its parent */
+    height: 1em; /* Keeps the icon proportional */
+    vertical-align: middle; /* Aligns the icon nicely with the text */
+    margin-right: 0.2em; /* Adds a small space between the icon and text/next icon */
+    /* You can also set a fixed size if you prefer, e.g.: */
+    /* width: 18px; */
+    /* height: 18px; */
+}
+
+#currentSongName {
+ font-size: 0.9em;
+ color: white; /* Changed from #666 to white */
+ margin-top: 0.5em;
+    text-align: center;
+}
+
+
+
+
+/* Add any other general styles you might have for your application here */
+/* For example, if you have styles for .navbar, .page-wrapper, etc. */
+/* .navbar { ... } */
+/* .page-wrapper { ... } */
+/* etc. */
+
 /* Daily Motivation Style Settings */
 
 .daily-motivation-box{

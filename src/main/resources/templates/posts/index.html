@@ -59,18 +59,30 @@
                 Edit
             </button>
          </a></div>
-        <div class="left-sidebar-music"><a> Music</a></div>
-        <!-- Random Music Player (only for authenticated users) -->
-        <!--            <div sec:authorize="isAuthenticated()" class="music-player-left-panel">-->
-        <!--                <h3>Random Tunes</h3>-->
-        <!--                <audio id="randomMusicPlayer" controls loop>-->
-        <!--                    &lt;!&ndash; Source will be set by JavaScript &ndash;&gt;-->
-        <!--                    Your browser does not support the audio element.-->
-        <!--                </audio>-->
-        <!--                <p class="autoplay-note">-->
-        <!--                    (Click play if music doesn't start automatically due to browser policies.)-->
-        <!--                </p>-->
-        <!--            </div>-->
+        <div class="left-sidebar-music">
+            <a>
+                <!-- Guitar Icon (example - you can replace with your preferred guitar SVG path) -->
+                <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/> <!-- This is a music note path, not a guitar. Let's use a proper guitar path. -->
+                </svg>
+                Music
+                <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/>
+                </svg>
+            </a>
+        </div>
+<!--         Random Music Player (only for authenticated users)-->
+            <div sec:authorize="isAuthenticated()" class="music-player-left-panel">
+             <p>          <audio id="randomMusicPlayer" controls loop>
+                <!-- Source is set by JavaScript -->
+                            Your browser does not support the audio element.
+                        </audio></p>
+                <p id="currentSongName">Loading music...</p>
+                        <button id="nextSongBtn" class="btn-user-edit .btn-user-edit-edit" >Next Song</button>
+                        <a class="autoplay-note">
+<!--                            (Click play if music doesn't start automatically due to browser policies.)-->
+                        </a>
+                    </div>
         <div class="left-sidebar-quote"><a> Quote</a>
             <div class="daily-motivation-box">
                 <h3>Daily Motivation</h3>
@@ -103,9 +115,8 @@
                     </form>
                 </div>
             </div>
-
             <!-- 2. All Posts Section -->
-            <h2 class="section-subtitle">All Posts</h2>
+            <h2 class="section-subtitle">😊✨Every Single Story! Unleash the Scroll 😊✨</h2>
             <div class="posts-scroll-container">
                 <ul class="posts-list">
                     <li th:each="post: ${posts}" class="post-card">
@@ -127,6 +138,82 @@
         </main>
     </div>
 </div>
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        const musicPlayer = document.getElementById('randomMusicPlayer');
+        const currentSongNameDisplay = document.getElementById('currentSongName');
+        const nextSongBtn = document.getElementById('nextSongBtn'); // Get the next song button
 
+        // Thymeleaf injects the list of audio file paths from the server-side model here.
+        const audioFiles = /*[[${audioFiles}]]*/ [];
+
+        // Function to select a random song, update the player, and display its name
+        function playRandomSong(shouldAttemptPlay = true) {
+            if (!musicPlayer || audioFiles.length === 0) {
+                if (currentSongNameDisplay) {
+                    currentSongNameDisplay.textContent = "No music available.";
+                }
+                if (nextSongBtn) {
+                    nextSongBtn.disabled = true; // Disable button if no music
+                }
+                return;
+            }
+
+            // Select a random audio file from the array
+            const randomIndex = Math.floor(Math.random() * audioFiles.length);
+            const randomAudioSrc = audioFiles[randomIndex];
+
+            // Set the source of the audio player
+            musicPlayer.src = randomAudioSrc;
+
+            // --- Extract and display song name ---
+            if (currentSongNameDisplay) {
+                const filename = randomAudioSrc.split('/').pop();
+                const songNameWithoutExtension = filename.split('.').slice(0, -1).join('.');
+                const formattedSongName = songNameWithoutExtension
+                    .replace(/[_.-]/g, ' ')
+                    .replace(/\b\w/g, char => char.toUpperCase());
+
+                currentSongNameDisplay.textContent = "Now Playing: " + formattedSongName;
+            }
+            // --- END Extract and display song name ---
+
+            // Attempt to play the audio if requested
+            if (shouldAttemptPlay) {
+                musicPlayer.play().catch(error => {
+                    console.log("Autoplay prevented:", error);
+                    const autoplayNote = document.querySelector('.autoplay-note');
+                    if (autoplayNote) {
+                        autoplayNote.textContent = "Make some noise! press play!";
+                    }
+                    if (currentSongNameDisplay) {
+                        // Update message if autoplay fails
+                        const filename = randomAudioSrc.split('/').pop();
+                        const songNameWithoutExtension = filename.split('.').slice(0, -1).join('.');
+                        const formattedSongName = songNameWithoutExtension
+                            .replace(/[_.-]/g, ' ')
+                            .replace(/\b\w/g, char => char.toUpperCase());
+                        currentSongNameDisplay.textContent = "Music ready: " + formattedSongName + " (Click play)";
+                    }
+                });
+            }
+        }
+
+        // Set initial volume
+        if (musicPlayer) {
+            musicPlayer.volume = 0.3;
+        }
+
+        // Play a random song when the page loads
+        playRandomSong(true); // Attempt to play on load
+
+        // Add event listener for the "Next Song" button
+        if (nextSongBtn) {
+            nextSongBtn.addEventListener('click', function() {
+                playRandomSong(true); // Attempt to play when button is clicked
+            });
+        }
+    });
+</script>
 </body>
 </html>

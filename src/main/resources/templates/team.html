@@ -8,9 +8,7 @@
     <link rel="stylesheet" href="/team.css"/>
     <link rel="stylesheet" href="/layout.css"/>
 </head>
-
 <body class="team-body">
-
 <!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
 <div>
         <ul class="navbar">
@@ -65,25 +63,24 @@
             </div>
             <!--         Random Music Player (only for authenticated users)-->
             <div sec:authorize="isAuthenticated()" class="music-player-left-panel">
-                <p>          <audio id="randomMusicPlayer" controls loop>
+                <p> <audio id="randomMusicPlayer" controls loop>
                     <!-- Source is set by JavaScript -->
                     Your browser does not support the audio element.
                 </audio></p>
-                <p id="currentSongName">Loading music...</p>
-                <button id="nextSongBtn">Next Song</button>
-                <p class="autoplay-note">
-                <!--                            (Click play if music doesn't start automatically due to browser policies.)-->
-                </p>
-            </div>
-            <div class="left-sidebar-quote"><a></a>
-                <div class="daily-motivation-box">
-                    <h3>Daily Motivation</h3>
-
-                    <p class="motivation-text"
-                       th:text="${dailyQuote.text}">
-                        Loading motivation...
-                    </p>
+                <div class="song-name-display-wrapper">
+                    <p id="currentSongName">Loading music...</p>
                 </div>
+                <!-- Next Song button -->
+                <button id="nextSongBtn" class="btn-user-edit .btn-user-edit-edit" >Next Song</button>
+                <!-- Autoplay note / "Make some noise!" will appear here -->
+                <a class="autoplay-note">Make some noise! press play!</a> <!-- STATIC TEXT HERE -->
+            </div>
+            <div class="left-sidebar-music">
+                <a> Quote</a>
+            </div>
+            <div class="daily-motivation-box">
+                <h3>Daily Motivation</h3>
+                <p class="motivation-text" th:text="${dailyQuote.text}"> Loading motivation... </p>
             </div>
         </aside>
         <!-- Right Column (Ice Blue Content Area) -->
@@ -133,61 +130,86 @@
 <script th:inline="javascript">
     document.addEventListener('DOMContentLoaded', function() {
         const musicPlayer = document.getElementById('randomMusicPlayer');
+        const songNameDisplayWrapper = document.querySelector('.song-name-display-wrapper');
         const currentSongNameDisplay = document.getElementById('currentSongName');
-        const nextSongBtn = document.getElementById('nextSongBtn'); // Get the next song button
-
-        // Thymeleaf injects the list of audio file paths from the server-side model here.
+        const nextSongBtn = document.getElementById('nextSongBtn');
+        // The autoplayNoteElement is no longer needed for dynamic updates as its content is static in HTML.
         const audioFiles = /*[[${audioFiles}]]*/ [];
 
-        // Function to select a random song, update the player, and display its name
-        function playRandomSong(shouldAttemptPlay = true) {
-            if (!musicPlayer || audioFiles.length === 0) {
-                if (currentSongNameDisplay) {
-                    currentSongNameDisplay.textContent = "No music available.";
-                }
-                if (nextSongBtn) {
-                    nextSongBtn.disabled = true; // Disable button if no music
-                }
+        // --- Music Player Functions ---
+
+        // The updateAutoplayNote function has been removed as the text is now static in HTML.
+
+        function updateSongNameDisplay(songNameText) {
+            if (!currentSongNameDisplay || !songNameDisplayWrapper) {
+                console.warn("Music player display elements not found (currentSongNameDisplay or songNameDisplayWrapper).");
                 return;
             }
 
-            // Select a random audio file from the array
+            currentSongNameDisplay.textContent = songNameText;
+            songNameDisplayWrapper.classList.remove('scrolling-active');
+            currentSongNameDisplay.style.transform = 'translateX(0)';
+            currentSongNameDisplay.style.textAlign = 'center';
+
+            // Use a small timeout to ensure layout is rendered before calculating scrollWidth
+            setTimeout(() => {
+                const wrapperWidth = songNameDisplayWrapper.offsetWidth;
+                const textWidth = currentSongNameDisplay.scrollWidth;
+
+                if (textWidth > wrapperWidth) {
+                    const scrollDistance = textWidth - wrapperWidth;
+                    const duration = textWidth / 30; // Adjust 30 for speed
+                    currentSongNameDisplay.style.setProperty('--marquee-duration', `${duration}s`);
+                    currentSongNameDisplay.style.setProperty('--marquee-distance', `-${scrollDistance}px`);
+                    currentSongNameDisplay.style.textAlign = 'left';
+                    songNameDisplayWrapper.classList.add('scrolling-active');
+                } else {
+                    songNameDisplayWrapper.classList.remove('scrolling-active');
+                    currentSongNameDisplay.style.transform = 'translateX(0)';
+                    currentSongNameDisplay.style.textAlign = 'center';
+                }
+            }, 50);
+        }
+
+        function playRandomSong(shouldAttemptPlay = true) {
+            if (!musicPlayer || audioFiles.length === 0) {
+                if (currentSongNameDisplay) {
+                    updateSongNameDisplay("No music available.");
+                }
+                if (nextSongBtn) {
+                    nextSongBtn.disabled = true;
+                }
+                // The "Make some noise!" message is now static in HTML, no dynamic update needed here.
+                return;
+            }
+
             const randomIndex = Math.floor(Math.random() * audioFiles.length);
             const randomAudioSrc = audioFiles[randomIndex];
-
-            // Set the source of the audio player
             musicPlayer.src = randomAudioSrc;
 
-            // --- Extract and display song name ---
-            if (currentSongNameDisplay) {
-                const filename = randomAudioSrc.split('/').pop();
-                const songNameWithoutExtension = filename.split('.').slice(0, -1).join('.');
-                const formattedSongName = songNameWithoutExtension
-                    .replace(/[_.-]/g, ' ')
-                    .replace(/\b\w/g, char => char.toUpperCase());
+            const filename = randomAudioSrc.split('/').pop();
+            const songNameWithoutExtension = filename.split('.').slice(0, -1).join('.');
+            const formattedSongName = songNameWithoutExtension
+                .replace(/[_.-]/g, ' ')
+                .replace(/\b\w/g, char => char.toUpperCase()); // Capitalize first letter of each word
 
-                currentSongNameDisplay.textContent = "Now Playing: " + formattedSongName;
-            }
-            // --- END Extract and display song name ---
+            const displaySongName = "Now Playing: " + formattedSongName;
 
-            // Attempt to play the audio if requested
             if (shouldAttemptPlay) {
-                musicPlayer.play().catch(error => {
+                musicPlayer.play().then(() => {
+                    // Autoplay successful
+                    updateSongNameDisplay(displaySongName);
+                    // No dynamic update to autoplay note, it remains static.
+                }).catch(error => {
+                    // Autoplay prevented
                     console.log("Autoplay prevented:", error);
-                    const autoplayNote = document.querySelector('.autoplay-note');
-                    if (autoplayNote) {
-                        autoplayNote.textContent = "Make some noise! press play!";
-                    }
-                    if (currentSongNameDisplay) {
-                        // Update message if autoplay fails
-                        const filename = randomAudioSrc.split('/').pop();
-                        const songNameWithoutExtension = filename.split('.').slice(0, -1).join('.');
-                        const formattedSongName = songNameWithoutExtension
-                            .replace(/[_.-]/g, ' ')
-                            .replace(/\b\w/g, char => char.toUpperCase());
-                        currentSongNameDisplay.textContent = "Music ready: " + formattedSongName + " (Click play)";
-                    }
+                    updateSongNameDisplay(displaySongName);
+                    // No dynamic update to autoplay note, it remains static.
                 });
+            } else {
+                // Not attempting to play, just setting up the song
+                updateSongNameDisplay(displaySongName);
+                // No dynamic update to autoplay note, it remains static.
             }
         }
 
@@ -197,15 +219,101 @@
         }
 
         // Play a random song when the page loads
-        playRandomSong(true); // Attempt to play on load
+        playRandomSong(true);
 
         // Add event listener for the "Next Song" button
         if (nextSongBtn) {
             nextSongBtn.addEventListener('click', function() {
-                playRandomSong(true); // Attempt to play when button is clicked
+                playRandomSong(true);
             });
         }
+
+        // --- End Music Player Functions ---
+
+
+        // --- Delete Post Functionality ---
+        const deleteButtons = document.querySelectorAll('.delete-post-btn');
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const postId = this.dataset.postId; // Get the post ID from the data-post-id attribute
+                if (!postId) {
+                    console.error("Post ID not found for delete button.");
+                    return;
+                }
+
+                if (confirm("Are you sure you want to delete this post?")) {
+                    fetch(`/posts/${postId}`, { // Send DELETE request to /posts/{id}
+                        method: 'DELETE',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            // If you have CSRF protection, you might need to include a CSRF token here
+                            // e.g., 'X-CSRF-TOKEN': document.querySelector('meta[name="_csrf"]').content
+                        }
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            // If deletion is successful, remove the post from the DOM
+                            const postCard = this.closest('.post-card'); // Find the parent <li> element
+                            if (postCard) {
+                                postCard.remove();
+                                console.log(`Post ${postId} deleted successfully from UI.`);
+
+                                // Check if all posts are deleted and show "No posts yet" message
+                                const postsList = document.querySelector('.posts-list');
+                                // Check if there are any actual post-cards left (excluding the no-posts-message itself)
+                                const remainingPostCards = postsList ? postsList.querySelectorAll('.post-card') : [];
+                                if (remainingPostCards.length === 0) {
+                                    const noPostsMessage = document.querySelector('.no-posts-message');
+                                    if (noPostsMessage) {
+                                        noPostsMessage.style.display = 'block'; // Show the message
+                                    }
+                                }
+                            }
+                        } else {
+                            // Handle errors (e.g., post not found, permission denied)
+                            console.error(`Failed to delete post ${postId}. Status: ${response.status}`);
+                            // Attempt to parse error message from response body if available
+                            response.text().then(errorMessage => {
+                                alert(`Failed to delete post. ${errorMessage || 'Please try again.'}`);
+                            }).catch(() => {
+                                alert("Failed to delete post. Please try again.");
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error during delete request:", error);
+                        alert("An error occurred while trying to delete the post.");
+                    });
+                }
+            });
+        });
+        // --- End NEW: Delete Post Functionality ---
     });
+</script>
+
+<!-- Santa Claus box script -->
+<script>
+    function sendSantaMessage() {
+    const textarea = document.getElementById("santaMessage");
+    const successMsg = document.getElementById("santaSuccess");
+
+    const message = textarea.value.trim();
+    if (message.length === 0) {
+    alert("Please write a message first!");
+    return;
+    }
+
+    // show success message
+    successMsg.style.display = "block";
+
+    // clear textarea
+    textarea.value = "";
+
+    // hide after 2 seconds
+    setTimeout(() => {
+    successMsg.style.display = "none";
+    }, 2000);
+    }
 </script>
 
 </body>

@@ -3,26 +3,10 @@
 <head>
     <meta charset="UTF-8"/>
     <title>POWERHOUSE</title>
-    <!-- Favicon: tiger image -->
     <link rel="icon" type="image/jpeg" href="/favicon.ico" />
-    <!-- Your existing main.css for application-specific styles -->
     <link rel="stylesheet" href="/main.css" />
-    <!-- New layout.css for the structural layout -->
     <link rel="stylesheet" href="/layout.css" />
-    <!-- Navigational Bar Style Settings -->
-
-    <!-- Backend configured background add Hex code then rebuild -->
     <style th:if="${backgroundType}!='image'" th:inline="text">
-/* Avatar style: make user image circular */
-
-
-/* Slightly smaller heading appearance in sidebar */
-.left-sidebar-user h1 { font-size: 1.05rem; margin: 0.25rem 0; }
-
-/* Add a little spacing between bio text and the edit button */
-#bio-section { margin-top: 0.5rem; }
-
-/* Compact, reusable button styles for the Edit button */
     </style>
 </head>
 <body>
@@ -39,7 +23,6 @@
     </ul>
 </div>
 <div class="page-wrapper">
-    <!-- Main Content Area (Two Columns) -->
     <div class="main-layout-area">
     <aside class="left-sidebar">
         <div class="left-sidebar-user"><a>
@@ -60,7 +43,7 @@
             </h3>
              <h3 th:if="${memberDuration != null}">Member for <span th:text="${memberDuration}"></span></h3>
             <h3 th:if="${memberDuration == null and firstName != null}">Member</h3>
-               <p id="user-bio" th:text="${bio} ?: 'This user has not yet added a bio.'">This is the user's current bio.</p>
+            <p id="user-bio" th:text="${bio} ?: 'This user has not yet added a bio.'">This is the user's current bio.</p>
             <a id="edit-bio-btn" class="btn-user-edit btn-user-edit-edit" href="/registration" aria-label="Edit user bio" title="Edit your bio">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                     <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" fill="#fff" opacity="0.95"/>
@@ -71,7 +54,6 @@
          </a></div>
         <div class="left-sidebar-music">
             <a>
-                <!-- Guitar Icon (example - you can replace with your preferred guitar SVG path) -->
                 <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/> <!-- This is a music note path, not a guitar. Let's use a proper guitar path. -->
                 </svg>
@@ -81,7 +63,6 @@
                 </svg>
             </a>
         </div>
-<!--         Random Music Player (only for authenticated users)-->
         <!-- Random Music Player (only for authenticated users)-->
         <div sec:authorize="isAuthenticated()" class="music-player-left-panel">
             <p>
@@ -101,9 +82,7 @@
         </div>
             <div class="daily-motivation-box">
                 <h3>Daily Motivation</h3>
-                <!-- CHANGE THIS LINE: class="left-sidebar-quote" to class="motivation-text" -->
                 <p class="motivation-text" th:text="${dailyQuote.text}"> Loading motivation... </p>
-
             </div>
     </aside>
         <!-- Right Column (Ice Blue Content Area) -->

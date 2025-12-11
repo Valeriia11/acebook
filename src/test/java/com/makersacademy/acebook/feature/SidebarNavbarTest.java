@@ -153,7 +153,7 @@ public class SidebarNavbarTest {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("bio")));
         driver.findElement(By.id("bio")).sendKeys("New BIO");
         driver.findElement(By.id("registerButton")).click();
-        Thread.sleep(20x00);
+        Thread.sleep(2000);
         WebElement after = driver.findElement(By.id("user-bio"));
         assert after.getText().contains("New BIO");
 

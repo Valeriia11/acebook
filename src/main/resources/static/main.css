@@ -405,7 +405,7 @@
 background: #ffffff;
 border-radius: 10px;
 padding: 15px 10px;
-margin-top: 100px;
+margin-top: 20px;
 box-shadow: 0 4px 10px rgba(182, 229, 237, 0.6);
 text-align: center;
 color: #243e7d;
@@ -448,6 +448,17 @@ font-style: italic;
     width: 24px; /* Fixed width
     height: 24px; /* Fixed height */
 
+    /* Center the 'x' symbol perfectly */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1; /* Helps vertical alignment of the 'x' */
+    flex-shrink: 0; /* Prevents the button from shrinking if content is long */
+}
+
+.delete-post-btn:hover {
+    background-color: #c82333; /* Darker red on hover */
+}
 
 /* Santa Box*/
 
@@ -505,16 +516,4 @@ margin-top: 10px;
 color: #0a7a0a;
 font-weight: bold;
 font-size: 14px;
-}
-
-    /* Center the 'x' symbol perfectly */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    line-height: 1; /* Helps vertical alignment of the 'x' */
-    flex-shrink: 0; /* Prevents the button from shrinking if content is long */
-}
-
-.delete-post-btn:hover {
-    background-color: #c82333; /* Darker red on hover */
 }

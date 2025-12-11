@@ -117,6 +117,7 @@ font-size: 1.05rem; margin: 0.25rem 0; }
 /* Styles for the post creation section within the right column */
 .create-post-section {
     display: flex;
+    align-items: center; /* vertically center avatar and inputs */
     gap: 15px;
     background-color: #fff; /* White background for the post creation box */
     padding: 15px;
@@ -124,12 +125,15 @@ font-size: 1.05rem; margin: 0.25rem 0; }
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
-.user-avatar img {
+.user-avatar .avatar {
     width: 40px;
     height: 40px;
     border-radius: 50%;
     object-fit: cover;
+    object-position: center center; /* ensure center cropping */
     border: 1px solid #ddd;
+    margin: 0; /* align with flex layout in create-post-section */
+    display: block;
 }
 
 .post-input-area {
@@ -236,6 +240,7 @@ font-size: 1.05rem; margin: 0.25rem 0; }
     height: 80px;
     border-radius: 50%; /* makes it a circle */
     object-fit: cover; /* preserve aspect and crop */
+    object-position: center center; /* center the crop by default */
     display: block;
     margin: 0.5rem auto; /* center inside its container */
     border: 2px solid rgba(255,255,255,0.25);

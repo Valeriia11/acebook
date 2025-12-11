@@ -3,7 +3,7 @@
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
 <head>
     <meta charset="UTF-8">
-    <title>Complete Registration</title>
+    <title th:text="${firstName != null} ? 'Update your details' : 'Complete Registration'">Complete Registration</title>
     <link rel="stylesheet" href="/main.css"/>
     <link rel="stylesheet" href="/layout.css"/>
     <style>
@@ -166,7 +166,7 @@
                         <p class="registration-subtitle" th:text="${firstName != null and lastName != null ? 'UPDATE' : 'REGISTRATION'}"></p>
                         <div class="title-line"></div>
                         <h2 class="registration-title">
-                            Enter your details below to complete your registration<br>
+                            Enter your details below
                         </h2>
                         <form th:action="@{/register}" method="post" enctype="multipart/form-data" class="registration-form">
                             <div id="clientUploadError" style="display:none; color:#8B0000; background:#FFEFEF; border:1px solid #F5C6C6; padding:10px; border-radius:6px; margin-bottom:10px;">

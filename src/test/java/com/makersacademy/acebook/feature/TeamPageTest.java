@@ -18,7 +18,7 @@ import java.time.Duration;
 import java.util.List;
 
 
-// create one istance test class for all tests
+// create one instance test class for all tests
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 
@@ -61,7 +61,6 @@ public class TeamPageTest {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 
          WebElement subtitle = wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("team-subtitle")));
-
 
         assertEquals("our team", subtitle.getText().trim().toLowerCase());
     }

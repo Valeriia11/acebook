@@ -36,6 +36,17 @@ public class SidebarNavbarTest {
         driver.findElement(By.name("email")).sendKeys(testEmail);
         driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
         driver.findElement(By.name("action")).click();
+        enterRegistrationDetails();
+
+    }
+
+    public void enterRegistrationDetails() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("firstName")));
+        String firstName = faker.name().firstName();
+        String lastName = faker.name().lastName();
+        driver.findElement(By.name("firstName")).sendKeys(firstName);
+        driver.findElement(By.name("lastName")).sendKeys(lastName);
+        driver.findElement(By.id("registerButton")).click();
     }
 
     @AfterEach
@@ -44,7 +55,7 @@ public class SidebarNavbarTest {
     }
 
     @Test
-    public void userCanNavigateUsingTheNavBArandSideBarDisplayed() throws InterruptedException {
+    public void userCanNavigateUsingTheNavBarAndSideBarDisplayed() throws InterruptedException {
         driver.navigate().to("http://localhost:8080/");
         Thread.sleep(1000);
 
@@ -119,5 +130,3 @@ public class SidebarNavbarTest {
 
     }
 }
-
-

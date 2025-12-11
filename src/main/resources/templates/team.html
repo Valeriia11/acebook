@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
-
-
 <head>
     <meta charset="UTF-8">
     <title>Our Team</title>
@@ -51,7 +49,6 @@
                 </button>
             </a></div>
             <div class="left-sidebar-music"><a>
-                <!-- Guitar Icon (example - you can replace with your preferred guitar SVG path) -->
                 <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                     <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/> <!-- This is a music note path, not a guitar. Let's use a proper guitar path. -->
                 </svg>
@@ -68,7 +65,6 @@
                     Your browser does not support the audio element.
                 </audio></p>
                 <p id="currentSongName">Loading music...</p>
-                <!-- CORRECTED: Cleaned up the button classes -->
                 <button id="nextSongBtn">Next Song</button>
                 <p class="autoplay-note">
                 <!--                            (Click play if music doesn't start automatically due to browser policies.)-->
@@ -100,7 +96,6 @@
                 </section>
             </section>
 
-
             <div class="team-container">
                 <div th:each="m : ${members}" class="card">
                     <img th:src="@{${m.photoUrl}}" alt="photo">
@@ -109,8 +104,6 @@
                     <p th:text="${m.description}"></p>
                 </div>
             </div>
-
-
             <hr class="section-divider">
 
             <section class="general-contacts">

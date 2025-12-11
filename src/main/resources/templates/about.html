@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
-
-
 <head>
     <meta charset="UTF-8">
     <title>About Us</title>
@@ -42,7 +40,6 @@
 </head>
 
 <body class="team-body">
-
 <!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
 <div>
     <ul class="navbar">
@@ -55,7 +52,7 @@
         <li style="float:right" id = "signed-in"><a href="#Signed in">Signed In</a></li>
     </ul>
 </div>
-<div class="page-wrapper team-page">
+<div class="page-wrapper">
     <div class="main-layout-area">
         <aside class="left-sidebar">
             <div class="left-sidebar-user"><a>
@@ -98,26 +95,24 @@
             </div>
             <!--         Random Music Player (only for authenticated users)-->
             <div sec:authorize="isAuthenticated()" class="music-player-left-panel">
-                <p>          <audio id="randomMusicPlayer" controls loop>
-                    <!-- Source is set by JavaScript -->
-                    Your browser does not support the audio element.
-                </audio></p>
-                <p id="currentSongName">Loading music...</p>
-                <!-- CORRECTED: Cleaned up the button classes -->
-                <button id="nextSongBtn">Next Song</button>
-                <p class="autoplay-note">
-                    <!--                            (Click play if music doesn't start automatically due to browser policies.)-->
+                <p>
+                    <audio id="randomMusicPlayer" controls loop> <!-- Source is set by JavaScript --> Your browser does not support the audio element. </audio>
                 </p>
-            </div>
-            <div class="left-sidebar-quote"><a></a>
-                <div class="daily-motivation-box">
-                    <h3>Daily Motivation</h3>
-
-                    <p class="motivation-text"
-                       th:text="${dailyQuote.text}">
-                        Loading motivation...
-                    </p>
+                <!-- Song name will appear here -->
+                <div class="song-name-display-wrapper">
+                    <p id="currentSongName">Loading music...</p>
                 </div>
+                <!-- Next Song button -->
+                <button id="nextSongBtn" class="btn-user-edit .btn-user-edit-edit" >Next Song</button>
+                <!-- Autoplay note / "Make some noise!" will appear here -->
+                <a class="autoplay-note">Make some noise! press play!</a> <!-- STATIC TEXT HERE -->
+            </div>
+            <div class="left-sidebar-music">
+                <a> Quote</a>
+            </div>
+            <div class="daily-motivation-box">
+                <h3>Daily Motivation</h3>
+                <p class="motivation-text" th:text="${dailyQuote.text}"> Loading motivation... </p>
             </div>
         </aside>
         <!-- Right Column (Ice Blue Content Area) -->

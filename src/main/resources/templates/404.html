@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
-
-
 <head>
     <meta charset="UTF-8">
     <title>Lost!</title>
@@ -42,9 +40,7 @@
         }
     </style>
 </head>
-
 <body class="team-body">
-
 <!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
 <div>
   <ul class="navbar">
@@ -87,42 +83,37 @@
                     Edit
                 </a>
             </a></div>
-            <div class="left-sidebar-music"><a>
-                <!-- Guitar Icon (example - you can replace with your preferred guitar SVG path) -->
-                <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/>
-                    <!-- This is a music note path, not a guitar. Let's use a proper guitar path. -->
-                </svg>
-                Music
-                <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/>
-                </svg>
-            </a>
+            <div class="left-sidebar-music">
+                <a>
+                    <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/> <!-- This is a music note path, not a guitar. Let's use a proper guitar path. -->
+                    </svg>
+                    Music
+                    <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/>
+                    </svg>
+                </a>
             </div>
-            <!--         Random Music Player (only for authenticated users)-->
-            <div sec:authorize="isAuthenticated()" class="music-player-left-panel">
-                <p>
-                    <audio id="randomMusicPlayer" controls loop>
-                        <!-- Source is set by JavaScript -->
-                        Your browser does not support the audio element.
-                    </audio>
-                </p>
+            <!--  Random Music Player (only for authenticated users)-->
+            <<div sec:authorize="isAuthenticated()" class="music-player-left-panel">
+            <p>
+                <audio id="randomMusicPlayer" controls loop> <!-- Source is set by JavaScript --> Your browser does not support the audio element. </audio>
+            </p>
+            <!-- Song name will appear here -->
+            <div class="song-name-display-wrapper">
                 <p id="currentSongName">Loading music...</p>
-                <!-- CORRECTED: Cleaned up the button classes -->
-                <button id="nextSongBtn">Next Song</button>
-                <p class="autoplay-note">
-                    <!--                            (Click play if music doesn't start automatically due to browser policies.)-->
-                </p>
             </div>
-            <div class="left-sidebar-quote"><a></a>
-                <div class="daily-motivation-box">
-                    <h3>Daily Motivation</h3>
-
-                    <p class="motivation-text"
-                       th:text="${dailyQuote.text}">
-                        Loading motivation...
-                    </p>
-                </div>
+            <!-- Next Song button -->
+            <button id="nextSongBtn" class="btn-user-edit .btn-user-edit-edit" >Next Song</button>
+            <!-- Autoplay note / "Make some noise!" will appear here -->
+            <a class="autoplay-note">Make some noise! press play!</a> <!-- STATIC TEXT HERE -->
+        </div>
+            <div class="left-sidebar-music">
+                <a> Quote</a>
+            </div>
+            <div class="daily-motivation-box">
+                <h3>Daily Motivation</h3>
+                <p class="motivation-text" th:text="${dailyQuote.text}"> Loading motivation... </p>
             </div>
         </aside>
         <!-- Right Column (Ice Blue Content Area) -->

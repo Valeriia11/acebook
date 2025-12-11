@@ -74,7 +74,16 @@
                 <!--                            (Click play if music doesn't start automatically due to browser policies.)-->
                 </p>
             </div>
-            <div class="left-sidebar-quote"><a> Quote</a></div>
+            <div class="left-sidebar-quote"><a></a>
+                <div class="daily-motivation-box">
+                    <h3>Daily Motivation</h3>
+
+                    <p class="motivation-text"
+                       th:text="${dailyQuote.text}">
+                        Loading motivation...
+                    </p>
+                </div>
+            </div>
         </aside>
         <!-- Right Column (Ice Blue Content Area) -->
         <main class="right-content">

@@ -1,5 +1,7 @@
 package com.makersacademy.acebook.controller;
 import com.makersacademy.acebook.model.TeamMember;
+import com.makersacademy.acebook.service.QuoteService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
@@ -16,7 +18,8 @@ import java.util.stream.Collectors;
 @Controller
 
 public class TeamController {
-
+@Autowired
+    private QuoteService quoteService;
     @GetMapping("/team")
     public String teamPage(Model model) {
         List<TeamMember> members = List.of(
@@ -57,6 +60,7 @@ public class TeamController {
         List<String> audioFilePaths = getAudioFilePaths();
         model.addAttribute("audioFiles", audioFilePaths);
 
+        model.addAttribute("dailyQuote", quoteService.getRandomQuote());
         return "team";
     }
 

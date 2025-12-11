@@ -48,9 +48,15 @@ public class PostTest {
         Thread.sleep(800);
     }
 
+//    @AfterEach
+//    public void tearDown() {
+//        driver.close();
+//    }
     @AfterEach
     public void tearDown() {
-        driver.close();
+        if (driver != null) {
+            driver.quit(); // Changed from driver.close() to driver.quit()
+        }
     }
 
 
@@ -210,5 +216,42 @@ public class PostTest {
         assert (driver.findElement(By.id("greeting")).getText().contains("Welcome,"));
         List<WebElement> userPosts = driver.findElements(By.className("post-card"));
         assertEquals(2, userPosts.size());
+    }
+
+    @Test
+    public void testDeleteButtonRemovesPost() throws InterruptedException {
+        String uniqueContent = "selenium-delete-test-" + System.currentTimeMillis();
+        WebElement postInput = findPostInput();
+        postInput.clear();
+        postInput.sendKeys(uniqueContent);
+
+        // Submit the post
+        clickFirst(
+                By.id("submitPostButton"),
+                By.xpath("//button[text()='Post']"),
+                By.xpath("//button[text()='Submit']"),
+                By.cssSelector("input[type='submit']"),
+                By.cssSelector("button[type='submit']")
+        );
+        Thread.sleep(1500); // Give time for the post to appear and the page to update
+
+        // Verify the post is initially present
+        List<WebElement> postCardsBeforeDelete = driver.findElements(By.xpath("//p[contains(text(), '" + uniqueContent + "')]/ancestor::li[contains(@class, 'post-card')]"));
+        Assertions.assertFalse(postCardsBeforeDelete.isEmpty(), "Post should be present before deletion.");
+        WebElement postCardToDelete = postCardsBeforeDelete.get(0);
+
+        // Find the delete button within that specific post card
+        WebElement deleteButton = postCardToDelete.findElement(By.className("delete-post-btn"));
+        deleteButton.click();
+        Thread.sleep(500); // Give time for the confirmation dialog to appear
+
+        // Accept the confirmation dialog
+        driver.switchTo().alert().accept();
+        Thread.sleep(1500); // Give time for the deletion to process and UI to update
+
+        // Verify the post is no longer present
+        List<WebElement> postCardsAfterDelete = driver.findElements(By.xpath("//p[contains(text(), '" + uniqueContent + "')]/ancestor::li[contains(@class, 'post-card')]"));
+        Assertions.assertTrue(postCardsAfterDelete.isEmpty(), "Post should be removed after deletion.");
+
     }
 }

@@ -417,6 +417,36 @@ font-size: 14px;
 line-height: 1.4;
 font-style: italic;
 }
+/* --- Post Card Specific Styles --- */
+/* --- Post Header Layout (to position the button) --- */
+/* This container uses flexbox to place the author info and delete button */
+.post-header-actions {
+    display: flex;
+    justify-content: space-between; /* Pushes author info to left, delete button to right */
+    align-items: center; /* Vertically centers items */
+    margin-bottom: 10px; /* Space below this header section */
+}
+
+/* Adjust post-meta to take available space, ensuring it doesn't push the button too much */
+.post-meta {
+    flex-grow: 1;
+    padding-right: 10px; /* Add some space between author info and the delete button */
+}
+
+/* --- Delete Button Styles --- */
+.delete-post-btn {
+    background-color: #6c757d; /* Grey background for delete */
+    color: white; /* White 'x' symbol */
+    border: none; /* No border */
+    border-radius: 5px; /* Slightly rounded corners */
+    padding: 10; /* Remove padding to make it compact */
+    font-size: 1.2em; /* Larger font size for the 'x' to make it visible */
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    /* Make it a small square button
+    width: 24px; /* Fixed width
+    height: 24px; /* Fixed height */
 
 
 /* Santa Box*/
@@ -475,4 +505,16 @@ margin-top: 10px;
 color: #0a7a0a;
 font-weight: bold;
 font-size: 14px;
+}
+
+    /* Center the 'x' symbol perfectly */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1; /* Helps vertical alignment of the 'x' */
+    flex-shrink: 0; /* Prevents the button from shrinking if content is long */
+}
+
+.delete-post-btn:hover {
+    background-color: #c82333; /* Darker red on hover */
 }

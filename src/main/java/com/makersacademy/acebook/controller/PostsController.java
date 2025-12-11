@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.core.io.support.ResourcePatternResolver;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.stereotype.Controller;
@@ -24,6 +25,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.Optional;
+import org.springframework.http.HttpStatus;
+
 
 
 @Controller
@@ -92,6 +96,45 @@ public class PostsController {
 
         repository.save(post);
         return new RedirectView("/posts");
+    }
+
+    @DeleteMapping("/posts/{id}")
+    @ResponseBody // Indicates that the return value should be bound to the web response body
+    public ResponseEntity<String> deletePost(@PathVariable Long id) {
+//        // Optional: Add security check here to ensure the current user is authorized to delete this post
+//        DefaultOidcUser principal = (DefaultOidcUser) SecurityContextHolder
+//                .getContext()
+//                .getAuthentication()
+//                .getPrincipal();
+//        String currentUsername = (String) principal.getAttributes().get("email");
+//        Optional<User> currentUserOptional = userRepository.findUserByUsername(currentUsername);
+//
+//        if (currentUserOptional.isEmpty()) {
+//            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User not authenticated or found.");
+//        }
+//        User currentUser = currentUserOptional.get();
+//
+//        // 2. Find the post to be deleted
+//        Optional<Post> postToDeleteOptional = repository.findById(id);
+//
+//        if (postToDeleteOptional.isEmpty()) {
+//            return ResponseEntity.notFound().build(); // Post not found
+//        }
+//        Post postToDelete = postToDeleteOptional.get();
+//
+//        // 3. Implement security check: Only the owner of the post can delete it
+//        if (!postToDelete.getUser().getId().equals(currentUser.getId())) {
+//            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You are not authorized to delete this post.");
+//        }
+
+        try {
+            repository.deleteById(id); // Delete the post from the database
+            return ResponseEntity.ok().body("Post deleted successfully."); // Return a success response
+        } catch (Exception e) {
+            // Log the exception for debugging
+            System.err.println("Error deleting post with ID " + id + ": " + e.getMessage());
+            return ResponseEntity.status(500).body("Error deleting post."); // Return an error response
+        }
     }
 
     private List<String> getAudioFilePaths() {

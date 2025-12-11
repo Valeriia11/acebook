@@ -1,6 +1,5 @@
 package com.makersacademy.acebook.model;
 import com.github.javafaker.Faker;
-import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.jupiter.api.*;
@@ -10,6 +9,15 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -21,11 +29,14 @@ public class PostTest {
     WebDriver driver;
     Faker faker;
     String email;
+    WebDriverWait wait;
+
 
     @BeforeEach
     public void setup() throws InterruptedException {
         System.setProperty("webdriver.chrome.driver", "/opt/homebrew/bin/chromedriver");
         driver = new ChromeDriver();
+        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         faker = new Faker();
         email = faker.name().username() + "@email.com";
         driver.get("http://localhost:8080/");
@@ -33,6 +44,7 @@ public class PostTest {
         driver.findElement(By.name("email")).sendKeys(email);
         driver.findElement(By.name("password")).sendKeys("P@55qw0rd");
         driver.findElement(By.name("action")).click();
+        enterRegistrationDetails();
         Thread.sleep(800);
     }
 
@@ -79,13 +91,31 @@ public class PostTest {
         Assertions.assertTrue(post.getContent().contains("hello"));
     }
 
+    private void enterRegistrationDetails() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("firstName")));
+        String firstName = faker.name().firstName();
+        String lastName = faker.name().lastName();
+        driver.findElement(By.name("firstName")).sendKeys(firstName);
+        driver.findElement(By.name("lastName")).sendKeys(lastName);
+        driver.findElement(By.id("registerButton")).click();
+    }
+
     @Test
-    public void TestDataIsPresent() throws InterruptedException {
+    public void testDataIsPresent() throws InterruptedException {
         String greetingText = driver.findElement(By.id("signed-in")).getText();
         Assert.assertEquals("Signed In", greetingText);
         String bodyText = driver.findElement(By.tagName("body")).getText();
         Assert.assertTrue(bodyText.contains("Happy to be here!"));
     }
+
+    @Test
+    public void testHeaderIsPresent() throws InterruptedException {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.className("navbar")));
+        String bodyText = driver.findElement(By.className("navbar")).getText();
+        Assertions.assertTrue(bodyText.contains("ACEBOOK"));
+
+    }
+
     @Test
     public void testSubmitButtonCreatesPost() throws InterruptedException {
         String uniqueContent = "selenium-post-" + System.currentTimeMillis();
@@ -101,13 +131,13 @@ public class PostTest {
                 By.cssSelector("button[type='submit']")
         );
 
-        Thread.sleep(1000); // wait for post to appear
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.tagName("body")));
         String bodyText = driver.findElement(By.tagName("body")).getText();
         Assertions.assertTrue(bodyText.contains(uniqueContent), "Submitted post should appear on the page");
     }
 
     @Test
-    public void testResetButtonClearsTextRAea() throws Exception {
+    public void testResetButtonClearsTextArea() throws Exception {
         String uniqueContent = "selenium-reset-" + System.currentTimeMillis();
         WebElement postInput = findPostInput();
         postInput.clear();

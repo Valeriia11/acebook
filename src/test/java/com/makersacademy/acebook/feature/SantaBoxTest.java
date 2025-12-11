@@ -17,8 +17,7 @@ import java.net.SocketTimeoutException;
 import java.time.Duration;
 import java.util.List;
 
-
-// create one istance test class for all tests
+// create one instance test class for all tests
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 

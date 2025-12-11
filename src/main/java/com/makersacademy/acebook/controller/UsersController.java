@@ -8,6 +8,8 @@ import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
 
+import java.util.Optional;
+
 @RestController
 public class UsersController {
     @Autowired
@@ -20,11 +22,14 @@ public class UsersController {
                 .getAuthentication()
                 .getPrincipal();
 
-        String username = (String) principal.getAttributes().get("email");
-        userRepository
-                .findUserByUsername(username)
-                .orElseGet(() -> userRepository.save(new User(username)));
+        String email = (String) principal.getAttributes().get("email");
 
-        return new RedirectView("/posts");
+        Optional<User> maybeUser = userRepository.findUserByUsername(email);
+        if (maybeUser.isPresent()) {
+            return new RedirectView("/posts");
+        } else {
+            userRepository.save(new User(email));
+            return new RedirectView("/registration"); // redirects to the registration page after creating user
+        }
     }
 }

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Complete Registration</title>
+    <link rel="stylesheet" href="/main.css"/>
+    <link rel="stylesheet" href="/layout.css"/>
+</head>
+
+<body class="registration-body">
+
+<!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
+<div>
+    <ul class="navbar">
+        <li><a>ACEBOOK by Ice Tiger</a></li>
+        <li id = "home" ><a href="/posts">Home</a></li>
+        <li id = "my-profile"><a href="/user">My Profile</a></li>
+        <li id = "team" ><a href="/team">Meet the Team</a></li>
+        <li id = "about" ><a href="/about">About</a></li>
+        <li style="float:right" id = "signed-in"><a href="#Signed in">Signed In</a></li>
+    </ul>
+</div>
+
+<div class="page-wrapper team-page">
+    <div class="main-layout-area">
+
+        <!-- Right Column (Ice Blue Content Area) -->
+        <main class="right-content">
+            <section style="margin-bottom: 40px;">
+                <section class="registration-card">
+                    <div class="registration-intro">
+                        <p class="registration-subtitle">Registration</p>
+                        <div class="title-line"></div>
+                        <h2 class="registration-title">
+                            Enter your details below to complete your registration<br>
+                            2nd line.
+                        </h2>
+                        <form th:action="@{/register}" method="post" enctype="multipart/form-data" class="registration-form">
+                            <div class="form-row">
+                                <label for="firstName">First name</label>
+                                <input id="firstName" name="firstName" type="text" placeholder="First name" required />
+                            </div>
+
+                            <div class="form-row">
+                                <label for="lastName">Second name</label>
+                                <input id="lastName" name="lastName" type="text" placeholder="Second name" required />
+                            </div>
+
+                            <div class="form-row">
+                                <label for="profilePicture">Profile picture</label>
+                                <input id="profilePicture" name="profilePicture" type="file" accept="image/*" />
+                                <div class="image-preview-wrapper" style="margin-top:8px;">
+                                    <img id="avatarPreview" src="/images/default-avatar.svg" alt="preview" style="max-width:120px; max-height:120px; display:block;" />
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <button type="submit" class="btn" id="registerButton">Register</button>
+                            </div>
+                        </form>
+
+                        <script>
+                            // preview selected image in #avatarPreview
+                            (function() {
+                              const fileInput = document.getElementById('profilePicture');
+                              const preview = document.getElementById('avatarPreview');
+                              if (!fileInput || !preview) return;
+                              fileInput.addEventListener('change', (e) => {
+                                const f = e.target.files && e.target.files[0];
+                                if (!f) return;
+                                if (!f.type.startsWith('image/')) {
+                                  preview.src = '/images/default-avatar.svg';
+                                  return;
+                                }
+                                const reader = new FileReader();
+                                reader.onload = (ev) => preview.src = ev.target.result;
+                                reader.readAsDataURL(f);
+                              });
+                            })();
+                        </script>
+                    </div>
+                </section>
+            </section>
+
+        </main>
+
+    </div>
+</div>
+
+</body>
+</html>

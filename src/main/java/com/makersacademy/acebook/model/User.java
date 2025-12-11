@@ -3,11 +3,8 @@ package com.makersacademy.acebook.model;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.util.List;
-
-import java.util.List;
-
 import java.util.Date;
+import java.util.List;
 
 import static java.lang.Boolean.TRUE;
 
@@ -27,17 +24,22 @@ public class User {
     private String firstName;
     private String lastName;
     private String picture;
+    // Short user biography / about me
+    @Column(name = "bio", columnDefinition = "TEXT")
+    private String bio;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Post> posts;
 
     public User() {
         this.enabled = TRUE;
+        this.bio = null;
     }
 
     public User(String username) {
         this.username = username;
         this.enabled = TRUE;
+        this.bio = null;
     }
 
     public User(String username, String email, String password, boolean isTeam, String firstName, String lastName, String picture) {
@@ -49,10 +51,12 @@ public class User {
         this.firstName = firstName;
         this.lastName = lastName;
         this.picture = picture;
+        this.bio = null;
     }
 
     public User(String username, boolean enabled) {
         this.username = username;
         this.enabled = enabled;
+        this.bio = null;
     }
 }

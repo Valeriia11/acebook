@@ -78,7 +78,7 @@ public class TeamPageTest {
     @Test
     public void fiveTeamMembersAreDisplayed() throws InterruptedException {
         driver.get("http://localhost:8080/team");
-        Thread.sleep(1000);
+        Thread.sleep(2000);
         List<WebElement> members = driver.findElements(By.className("card"));
 
         assertEquals(5, members.size());

@@ -7,6 +7,80 @@
     <title>Complete Registration</title>
     <link rel="stylesheet" href="/main.css"/>
     <link rel="stylesheet" href="/layout.css"/>
+    <style>
+        /* Registration card improvements */
+        .registration-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 28px;
+            max-width: 760px;
+            margin: 0 auto;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .registration-intro { text-align: center; }
+        .registration-subtitle { text-transform: uppercase; letter-spacing: 1.5px; color: #243e7d; font-weight: 700; }
+        .registration-title { font-size: 1.35rem; color: #243e7d; margin-top: 8px; margin-bottom: 18px; }
+
+        .registration-form { width: 100%; margin-top: 12px; }
+        /* default single-column row */
+        .registration-form .form-row { display: flex; flex-direction: column; align-items: stretch; margin-bottom: 12px; }
+        /* two-column rows (use for first/last name) */
+        .registration-form .form-row.two-col { flex-direction: row; gap: 12px; }
+        .registration-form .form-row.two-col .form-control { flex: 1; }
+
+        .registration-form label { margin-bottom: 6px; font-weight: 600; color: #253344; }
+        .registration-form input[type="text"],
+        .registration-form input[type="file"],
+        .registration-form textarea {
+            padding: 10px 12px;
+            border: 1px solid #e3e7ea;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: #fbfdfe;
+            transition: box-shadow .12s ease, border-color .12s ease;
+        }
+        .registration-form input[type="text"]:focus,
+        .registration-form input[type="file"]:focus,
+        .registration-form textarea:focus {
+            outline: none;
+            border-color: rgba(36,62,125,0.6);
+            box-shadow: 0 6px 18px rgba(36,62,125,0.06);
+        }
+        .registration-form input[type="file"] { padding: 8px; }
+
+        /* Avatar preview */
+        .image-preview-wrapper { margin-top: 8px; display:flex; justify-content:center; align-items:center; }
+        .image-preview-wrapper img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 3px solid rgba(36,62,125,0.08); box-shadow: 0 8px 22px rgba(36,62,125,0.08); display: block; }
+
+        /* file input + preview side-by-side on larger screens */
+        .file-row { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+        .file-row .file-input { flex:1; min-width:180px; }
+
+        /* Submit button style */
+        #registerButton {
+            background: #333333; /* dark grey */
+            color: white;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            width: 100%;
+            max-width: 260px;
+            margin: 8px auto 0;
+            display: block;
+        }
+        #registerButton:hover { background: #222; }
+
+        /* Responsive */
+        @media (max-width: 720px) {
+            .registration-card { padding: 18px; margin: 0 12px; }
+            .image-preview-wrapper img { width: 96px; height: 96px; }
+            .registration-form .form-row.two-col { flex-direction: column; }
+            .file-row { flex-direction: column; align-items:center; }
+        }
+    </style>
 </head>
 
 <body class="registration-body">
@@ -14,18 +88,83 @@
 <!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
 <div>
     <ul class="navbar">
-        <li><a>ACEBOOK by Ice Tiger</a></li>
+        <li><a>POWERHOUSE by Ice Tiger</a></li>
         <li id = "home" ><a href="/posts">Home</a></li>
-        <li id = "my-profile"><a href="/user">My Profile</a></li>
-        <li id = "team" ><a href="/team">Meet the Team</a></li>
-        <li id = "about" ><a href="/about">About</a></li>
+        <li sec:authorize="isAuthenticated()" id="my-profile-auth"><a th:href="@{/posts(user=${#authentication.principal.attributes['email']})}">My Profile</a></li>
+        <li sec:authorize="isAnonymous()" id="my-profile-anon"><a href="/user">My Profile</a></li>
+        <li id = "team" ><a href="/team">Meet The Team</a></li>
+        <li id = "about" ><a href="/about">About Us</a></li>
         <li style="float:right" id = "signed-in"><a href="#Signed in">Signed In</a></li>
     </ul>
 </div>
-
 <div class="page-wrapper team-page">
     <div class="main-layout-area">
+        <aside class="left-sidebar">
+            <div class="left-sidebar-user"><a>
+                <h1 id="greeting">
+                    <span th:if="${firstName != null}">Welcome, <span th:text="${firstName}"></span>!</span>
+                    <span th:unless="${firstName != null}">Welcome, Guest</span>
+                </h1>
+                <!-- Default avatar only: the user model is not used here so the template won't depend on `${user}`. -->
+                <img th:src="${picture}"
+                     src="/images/default-avatar.svg"
+                     alt="user"
+                     id="user-avatar"
+                     class="avatar" />
+                <h3>
+                    <span th:text="${firstName}"></span>
+                    <span th:if="${lastName != null}"> <span th:text="${lastName}"></span></span>
+                    <span th:if="${firstName == null and lastName == null}">Guest User</span>
+                </h3>
+                <h3 th:if="${memberDuration != null}">Member for <span th:text="${memberDuration}"></span></h3>
+                <h3 th:if="${memberDuration == null and firstName != null}">Member</h3>
+                <p id="user-bio" th:text="${bio} ?: 'This user has not yet added a bio.'">This is the user's current bio.</p>
+                <a id="edit-bio-btn" class="btn-user-edit btn-user-edit-edit" href="/registration" aria-label="Edit user bio" title="Edit your bio">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" fill="#fff" opacity="0.95"/>
+                        <path d="M20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" fill="#fff" opacity="0.95"/>
+                    </svg>
+                    Edit
+                </a>
+            </a></div>
+            <div class="left-sidebar-music"><a>
+                <!-- Guitar Icon (example - you can replace with your preferred guitar SVG path) -->
+                <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/>
+                    <!-- This is a music note path, not a guitar. Let's use a proper guitar path. -->
+                </svg>
+                Music
+                <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 3v10.55a4 4 0 1 0 2 3.45V7h4V3h-8z"/>
+                </svg>
+            </a>
+            </div>
+            <!--         Random Music Player (only for authenticated users)-->
+            <div sec:authorize="isAuthenticated()" class="music-player-left-panel">
+                <p>
+                    <audio id="randomMusicPlayer" controls loop>
+                        <!-- Source is set by JavaScript -->
+                        Your browser does not support the audio element.
+                    </audio>
+                </p>
+                <p id="currentSongName">Loading music...</p>
+                <!-- CORRECTED: Cleaned up the button classes -->
+                <button id="nextSongBtn">Next Song</button>
+                <p class="autoplay-note">
+                    <!--                            (Click play if music doesn't start automatically due to browser policies.)-->
+                </p>
+            </div>
+            <div class="left-sidebar-quote"><a></a>
+                <div class="daily-motivation-box">
+                    <h3>Daily Motivation</h3>
 
+                    <p class="motivation-text"
+                       th:text="${dailyQuote.text}">
+                        Loading motivation...
+                    </p>
+                </div>
+            </div>
+        </aside>
         <!-- Right Column (Ice Blue Content Area) -->
         <main class="right-content">
             <section style="margin-bottom: 40px;">
@@ -35,25 +174,42 @@
                         <div class="title-line"></div>
                         <h2 class="registration-title">
                             Enter your details below to complete your registration<br>
-                            2nd line.
                         </h2>
                         <form th:action="@{/register}" method="post" enctype="multipart/form-data" class="registration-form">
-                            <div class="form-row">
-                                <label for="firstName">First name</label>
-                                <input id="firstName" name="firstName" type="text" placeholder="First name" required />
+                            <div id="clientUploadError" style="display:none; color:#8B0000; background:#FFEFEF; border:1px solid #F5C6C6; padding:10px; border-radius:6px; margin-bottom:10px;">
+                                <strong>Error:</strong> <span id="clientUploadErrorText"></span>
                             </div>
-
-                            <div class="form-row">
-                                <label for="lastName">Second name</label>
-                                <input id="lastName" name="lastName" type="text" placeholder="Second name" required />
+                             <div th:if="${uploadError}" class="form-row">
+                                 <div style="color:#8B0000; background:#FFEFEF; border:1px solid #F5C6C6; padding:10px; border-radius:6px;">
+                                     <strong>Error:</strong> <span th:text="${uploadError}"></span>
+                                 </div>
+                             </div>
+                            <div class="form-row two-col">
+                                <div class="form-control">
+                                    <label for="firstName">First name</label>
+                                    <input id="firstName" name="firstName" type="text" placeholder="First name" th:value="${firstName}" required />
+                                </div>
+                                <div class="form-control">
+                                    <label for="lastName">Second name</label>
+                                    <input id="lastName" name="lastName" type="text" placeholder="Second name" th:value="${lastName}" required />
+                                </div>
                             </div>
 
                             <div class="form-row">
                                 <label for="profilePicture">Profile picture</label>
-                                <input id="profilePicture" name="profilePicture" type="file" accept="image/*" />
-                                <div class="image-preview-wrapper" style="margin-top:8px;">
-                                    <img id="avatarPreview" src="/images/default-avatar.svg" alt="preview" style="max-width:120px; max-height:120px; display:block;" />
+                                <div class="file-row">
+                                    <div class="file-input">
+                                        <input id="profilePicture" name="profilePicture" type="file" accept="image/*" />
+                                    </div>
+                                    <div class="image-preview-wrapper">
+                                        <img id="avatarPreview" th:src="${picture != null ? picture : '/images/default-avatar.svg'}" src="/images/default-avatar.svg" alt="preview" />
+                                    </div>
                                 </div>
+                            </div>
+
+                            <div class="form-row">
+                                <label for="bio">Short bio</label>
+                                <textarea id="bio" name="bio" rows="4" maxlength="1000" placeholder="Tell other users a little about yourself (max 1000 characters)" class="bio-input" th:text="${bio}"></textarea>
                             </div>
 
                             <div class="form-row">
@@ -88,6 +244,84 @@
 
     </div>
 </div>
+
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function () {
+        const musicPlayer = document.getElementById('randomMusicPlayer');
+        const currentSongNameDisplay = document.getElementById('currentSongName');
+        const nextSongBtn = document.getElementById('nextSongBtn'); // Get the next song button
+
+        // Thymeleaf injects the list of audio file paths from the server-side model here.
+        const audioFiles = /*[[${audioFiles}]]*/ [];
+
+        // Function to select a random song, update the player, and display its name
+        function playRandomSong(shouldAttemptPlay = true) {
+            if (!musicPlayer || audioFiles.length === 0) {
+                if (currentSongNameDisplay) {
+                    currentSongNameDisplay.textContent = "No music available.";
+                }
+                if (nextSongBtn) {
+                    nextSongBtn.disabled = true; // Disable button if no music
+                }
+                return;
+            }
+
+            // Select a random audio file from the array
+            const randomIndex = Math.floor(Math.random() * audioFiles.length);
+            const randomAudioSrc = audioFiles[randomIndex];
+
+            // Set the source of the audio player
+            musicPlayer.src = randomAudioSrc;
+
+            // --- Extract and display song name ---
+            if (currentSongNameDisplay) {
+                const filename = randomAudioSrc.split('/').pop();
+                const songNameWithoutExtension = filename.split('.').slice(0, -1).join('.');
+                const formattedSongName = songNameWithoutExtension
+                    .replace(/[_.-]/g, ' ')
+                    .replace(/\b\w/g, char => char.toUpperCase());
+
+                currentSongNameDisplay.textContent = "Now Playing: " + formattedSongName;
+            }
+            // --- END Extract and display song name ---
+
+            // Attempt to play the audio if requested
+            if (shouldAttemptPlay) {
+                musicPlayer.play().catch(error => {
+                    console.log("Autoplay prevented:", error);
+                    const autoplayNote = document.querySelector('.autoplay-note');
+                    if (autoplayNote) {
+                        autoplayNote.textContent = "Make some noise! press play!";
+                    }
+                    if (currentSongNameDisplay) {
+                        // Update message if autoplay fails
+                        const filename = randomAudioSrc.split('/').pop();
+                        const songNameWithoutExtension = filename.split('.').slice(0, -1).join('.');
+                        const formattedSongName = songNameWithoutExtension
+                            .replace(/[_.-]/g, ' ')
+                            .replace(/\b\w/g, char => char.toUpperCase());
+                        currentSongNameDisplay.textContent = "Music ready: " + formattedSongName + " (Click play)";
+                    }
+                });
+            }
+        }
+
+        // Set initial volume
+        if (musicPlayer) {
+            musicPlayer.volume = 0.3;
+        }
+
+        // Play a random song when the page loads
+        playRandomSong(true); // Attempt to play on load
+
+        // Add event listener for the "Next Song" button
+        if (nextSongBtn) {
+            nextSongBtn.addEventListener('click', function () {
+                playRandomSong(true); // Attempt to play when button is clicked
+            });
+        }
+    });
+</script>
 
 </body>
 </html>

@@ -3,7 +3,7 @@
       xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
 <head>
     <meta charset="UTF-8">
-    <title>Our Team</title>
+    <title>Meet The Team</title>
     <link rel="stylesheet" href="/main.css"/>
     <link rel="stylesheet" href="/team.css"/>
     <link rel="stylesheet" href="/layout.css"/>
@@ -13,40 +13,45 @@
 
 <!-- Navigational Bar sections, if further are required copy and make new line with different title. Float is used to align right-->
 <div>
-    <ul class="navbar">
-        <li><a>ACEBOOK by Ice Tiger</a></li>
-        <li id = "home" ><a href="/posts">Home</a></li>
-        <li sec:authorize="isAuthenticated()" id="my-profile-auth"><a th:href="@{/posts(user=${#authentication.principal.attributes['email']})}">My Profile</a></li>
-        <li sec:authorize="isAnonymous()" id="my-profile-anon"><a href="/user">My Profile</a></li>
-        <li id = "team" ><a href="/team">Meet the Team</a></li>
-        <li id = "about" ><a href="/about">About</a></li>
-        <li style="float:right" id = "signed-in"><a href="#Signed in">Signed In</a></li>
-    </ul>
+        <ul class="navbar">
+            <li><a>POWERHOUSE by Ice Tiger</a></li>
+            <li id = "home" ><a href="/posts">Home</a></li>
+            <li sec:authorize="isAuthenticated()" id="my-profile-auth"><a th:href="@{/posts(user=${#authentication.principal.attributes['email']})}">My Profile</a></li>
+            <li sec:authorize="isAnonymous()" id="my-profile-anon"><a href="/user">My Profile</a></li>
+            <li id = "team" ><a href="/team">Meet The Team</a></li>
+            <li id = "about" ><a href="/about">About Us</a></li>
+            <li style="float:right" id = "signed-in"><a href="#Signed in">Signed In</a></li>
+        </ul>
 </div>
 <div class="page-wrapper team-page">
     <div class="main-layout-area">
         <aside class="left-sidebar">
             <div class="left-sidebar-user"><a>
-                <h1 id = greeting> Welcome, Joe!</h1>
+                <h1 id="greeting">
+                    <span th:if="${firstName != null}">Welcome, <span th:text="${firstName}"></span>!</span>
+                    <span th:unless="${firstName != null}">Welcome, Guest</span>
+                </h1>
                 <!-- Default avatar only: the user model is not used here so the template won't depend on `${user}`. -->
-                <img th:src="@{/images/default-avatar.svg}"
+                <img th:src="${picture}"
                      src="/images/default-avatar.svg"
                      alt="user"
                      id="user-avatar"
-                     class="avatar"/>
-                <h3> Joe Bloggs </h3>
-                <h3> Member for X years </h3>
-                <p id="user-bio">This is the user's current bio.</p>
-                <button id="edit-bio-btn" class="btn-user-edit btn-user-edit-edit" type="button"
-                        aria-label="Edit user bio" title="Edit your bio">
-                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
-                         aria-hidden="true" focusable="false">
+                     class="avatar" />
+                <h3>
+                    <span th:text="${firstName}"></span>
+                    <span th:if="${lastName != null}"> <span th:text="${lastName}"></span></span>
+                    <span th:if="${firstName == null and lastName == null}">Guest User</span>
+                </h3>
+                <h3 th:if="${memberDuration != null}">Member for <span th:text="${memberDuration}"></span></h3>
+                <h3 th:if="${memberDuration == null and firstName != null}">Member</h3>
+                <p id="user-bio" th:text="${bio} ?: 'This user has not yet added a bio.'">This is the user's current bio.</p>
+                <a id="edit-bio-btn" class="btn-user-edit btn-user-edit-edit" href="/registration" aria-label="Edit user bio" title="Edit your bio">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
                         <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z" fill="#fff" opacity="0.95"/>
-                        <path d="M20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"
-                              fill="#fff" opacity="0.95"/>
+                        <path d="M20.71 7.04a1.003 1.003 0 000-1.42l-2.34-2.34a1.003 1.003 0 00-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" fill="#fff" opacity="0.95"/>
                     </svg>
                     Edit
-                </button>
+                </a>
             </a></div>
             <div class="left-sidebar-music"><a>
                 <svg class="music-icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">

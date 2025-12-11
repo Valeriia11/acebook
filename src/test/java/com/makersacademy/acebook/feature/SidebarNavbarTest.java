@@ -18,12 +18,16 @@ public class SidebarNavbarTest {
     Faker faker;
     private String testEmail;
     private WebDriverWait wait;
+    String firstName;
+    String lastName;
 
     @BeforeEach
     public void setupOnce() throws InterruptedException {
         System.setProperty("webdriver.chrome.driver", "/opt/homebrew/bin/chromedriver");
         driver = new ChromeDriver();
         faker = new Faker();
+        firstName = faker.name().firstName();
+        lastName = faker.name().lastName();
 
         wait = new WebDriverWait(driver, Duration.ofSeconds(20));
         //create email once
@@ -42,8 +46,6 @@ public class SidebarNavbarTest {
 
     public void enterRegistrationDetails() {
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("firstName")));
-        String firstName = faker.name().firstName();
-        String lastName = faker.name().lastName();
         driver.findElement(By.name("firstName")).sendKeys(firstName);
         driver.findElement(By.name("lastName")).sendKeys(lastName);
         driver.findElement(By.id("registerButton")).click();
@@ -72,18 +74,24 @@ public class SidebarNavbarTest {
         assert (driver.getCurrentUrl().equals("http://localhost:8080/posts"));
         assert (driver.findElement(By.id("greeting")).getText().contains("Welcome,"));
 
-        //more tests to be added as pages create
+        //Navigate to My Profile
         driver.findElement(By.id("my-profile-auth")).click();
         Thread.sleep(500);
         assert (driver.getCurrentUrl().contains("http://localhost:8080/posts?user"));
-        assert (driver.findElement(By.id("greeting")).getText().contains("Welcome,"));}
+        assert (driver.findElement(By.id("greeting")).getText().contains("Welcome,"));
 
+        // Navigate to About Us Page
+        driver.findElement(By.id("about")).click();
+        Thread.sleep(1000);
+        assert (driver.getCurrentUrl().contains("http://localhost:8080/about"));
+        assert (driver.findElement(By.id("greeting")).getText().contains("Welcome,"));}
         //more tests to be added as pages created
 
         @Test
         public void TestHeaderIsPresent() throws InterruptedException {
+            Thread.sleep(1000);
             String bodyText = driver.findElement(By.className("navbar")).getText();
-            Assert.assertTrue(bodyText.contains("ACEBOOK"));
+            Assert.assertTrue(bodyText.contains("POWERHOUSE"));
     }
 
     @Test
@@ -129,4 +137,28 @@ public class SidebarNavbarTest {
         nextSongButton.click();
 
     }
+
+    @Test
+    public void UserDetailsAreDisplayed() throws InterruptedException {
+
+        driver.navigate().to("http://localhost:8080/posts");
+        wait.until(ExpectedConditions.urlContains("/posts"));
+
+        // Find the "Next Song" button
+        WebElement greeting = wait.until(ExpectedConditions.elementToBeClickable(By.id("greeting")));
+        assert greeting.getText().contains(firstName);
+        WebElement bio = driver.findElement(By.id("user-bio"));
+        assert bio.getText().contains("This user has not yet added a bio");
+        driver.findElement(By.id("edit-bio-btn")).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("bio")));
+        driver.findElement(By.id("bio")).sendKeys("New BIO");
+        driver.findElement(By.id("registerButton")).click();
+        Thread.sleep(20x00);
+        WebElement after = driver.findElement(By.id("user-bio"));
+        assert after.getText().contains("New BIO");
+
+
+    }
+
+
 }

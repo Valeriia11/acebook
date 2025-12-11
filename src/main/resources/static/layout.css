@@ -311,3 +311,13 @@ font-size: 1.05rem; margin: 0.25rem 0; }
     min-height: 0;
     overflow-y: auto; /* keep posts list scrollable if it's too long */
 }
+
+.tiger-image {
+    display: block;
+    margin: 24px auto;
+    max-width: 640px; /* larger max width */
+    width: 100%;       /* responsive */
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(36, 62, 125, 0.12);
+}

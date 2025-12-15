@@ -77,6 +77,7 @@ public class TeamPageTest {
 
     @Test
     public void fiveTeamMembersAreDisplayed() throws InterruptedException {
+        Thread.sleep(2000);
         driver.get("http://localhost:8080/team");
         Thread.sleep(2000);
         List<WebElement> members = driver.findElements(By.className("card"));
@@ -103,15 +104,12 @@ public class TeamPageTest {
     }
 
     @Test
-    public void generalContactsAreDisplayed() {
-
+    public void generalContactsAreDisplayed() throws InterruptedException {
+        Thread.sleep(2000);
         driver.navigate().to("http://localhost:8080/team");
-
+        Thread.sleep(2000);
 // Print page source for debugging
         String source = driver.getPageSource();
-        System.out.println("=== PAGE SOURCE ===");
-        System.out.println(source);
-
 // DEBUG assert: make sure we're on the right page
         assertTrue(source.toLowerCase().contains("our team"));
 

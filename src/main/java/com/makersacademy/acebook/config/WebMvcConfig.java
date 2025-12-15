@@ -15,9 +15,13 @@ public class WebMvcConfig implements WebMvcConfigurer {
         // Serve files saved to ./uploads/images/ at /uploads/images/**
         Path uploadDir = Paths.get(System.getProperty("user.dir"), "uploads", "images");
         String uploadPath = uploadDir.toUri().toString();
+
+        // Also serve files saved to user's home directory ~/.acebook/uploads/images
+        Path userHomeUploadDir = Paths.get(System.getProperty("user.home"), ".acebook", "uploads", "images");
+        String userHomeUploadPath = userHomeUploadDir.toUri().toString();
+
         registry.addResourceHandler("/uploads/images/**")
-                .addResourceLocations(uploadPath)
+                .addResourceLocations(uploadPath, userHomeUploadPath)
                 .setCachePeriod(3600);
     }
 }
-

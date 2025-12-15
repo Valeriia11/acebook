@@ -45,7 +45,6 @@ public class RegistrationController {
     private static final Logger log = LoggerFactory.getLogger(RegistrationController.class);
 
     private final UserRepository userRepository;
-    private final Path uploadDir = Paths.get("src/main/resources/static/images");
     public RegistrationController(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
@@ -204,53 +203,44 @@ public class RegistrationController {
                 redirectAttributes.addFlashAttribute("uploadError", "Image too large. Please upload an image smaller than 5 MB.");
             } else {
                 try {
-                    // Choose effective upload directory: prefer project static folder if it exists (dev), otherwise use ./uploads/images
-                    Path effectiveDir = uploadDir;
-                    try {
-                        if (!Files.exists(uploadDir) || !Files.isDirectory(uploadDir) || !Files.isWritable(uploadDir)) {
-                            Path fallback = Paths.get(System.getProperty("user.dir"), "uploads", "images");
-                            effectiveDir = fallback;
-                        }
-                    } catch (Exception ex) {
-                        effectiveDir = Paths.get(System.getProperty("user.dir"), "uploads", "images");
-                    }
-
+                    // Write uploads to a dedicated external, writable directory under the user's home.
+                    // Using the user's home avoids Tomcat workdir/classpath issues.
+                    Path effectiveDir = Paths.get(System.getProperty("user.home"), ".acebook", "uploads", "images");
                     Files.createDirectories(effectiveDir);
+
                     String original = profilePicture.getOriginalFilename();
                     String safeOriginal = (original == null) ? "upload" : java.nio.file.Paths.get(original).getFileName().toString();
                     String filename = System.currentTimeMillis() + "_" + safeOriginal;
                     Path dest = effectiveDir.resolve(filename).normalize();
+
+                    // Ensure parent folders exist and then write the file
+                    Files.createDirectories(dest.getParent());
+                    log.info("Saving uploaded profile picture for user={} to {}", username, dest.toAbsolutePath());
                     profilePicture.transferTo(dest.toFile());
 
-                    // Determine public path: if we wrote into src/main/resources/static/images, use /images/<filename>
-                    String publicPath;
-                    if (effectiveDir.equals(uploadDir)) {
-                        publicPath = "/images/" + filename;
-                    } else {
-                        // If using external ./uploads/images, expose via /uploads/images/ - ensure static serving of /uploads is configured if needed
-                        publicPath = "/uploads/images/" + filename;
-                    }
+                    // Public URL served by WebMvcConfig mapping
+                    String publicPath = "/uploads/images/" + filename;
                     user.setPicture(publicPath);
-                    log.info("Saved profile picture for user={} to {} (public={})", user.getUsername(), dest.toString(), publicPath);
+                    log.info("Saved profile picture for user={} to {} (public={})", user.getUsername(), dest.toAbsolutePath(), publicPath);
                 } catch (Exception e) {
                     uploadSucceeded = false;
                     log.error("Failed to save profile picture for user={}: {}", user.getUsername(), e.getMessage(), e);
                     redirectAttributes.addFlashAttribute("uploadError", "Could not save uploaded image. Please try again (check file size/type).");
                 }
-            }
-        }
+             }
+         }
 
-        userRepository.save(user);
+         userRepository.save(user);
 
-        if (!uploadSucceeded) {
-            // Redirect back to registration so user can retry uploading
-            return "redirect:/registration";
-        }
+         if (!uploadSucceeded) {
+             // Redirect back to registration so user can retry uploading
+             return "redirect:/registration";
+         }
 
-        return "redirect:/posts";
-    }
+         return "redirect:/posts";
+     }
 
-    private List<String> getAudioFilePaths() {
+     private List<String> getAudioFilePaths() {
         List<String> filePaths = new ArrayList<>();
         try {
             ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
